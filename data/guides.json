@@ -2,72 +2,140 @@
   "updated": "2026-12-28",
   "articles": [
     {
-      "id": "north-scottsdale-grayhawk-barbershop-guide-2027",
-      "title": "The 2027 Guide to Finding the Best Barbershop in North Scottsdale & Grayhawk",
-      "category": "Neighborhood Guide",
-      "readTime": "4 min read",
-      "date": "2026-12-28",
-      "neighborhood": "North Scottsdale / Grayhawk",
-      "image": "./assets/grayhawk-plaza-aerial.jpg",
-      "summary": "Why North Scottsdale, Grayhawk, and DC Ranch locals are skipping Old Town parking headaches for master barbers along North Scottsdale Road.",
+      "id": "how-to-become-barber-az",
+      "slug": "/become-a-barber-arizona/",
+      "category": "Barber Career & Licensing",
+      "neighborhood": "Arizona Statewide",
+      "readTime": "8 min read",
+      "title": "How to Become a Licensed Barber in Arizona: 1,200 Hours, Exams, Schools & Reciprocity",
+      "summary": "Official step-by-step roadmap through the Arizona Barbering & Cosmetology Board (bcb.az.gov) — training hours, PCS exam costs ($177), $40 license fee, apprenticeships, and 9 Phoenix/Scottsdale barber schools.",
+      "image": "assets/commercial-still-15.jpg",
+      "ctaText": "Read Full AZ Licensing Guide",
+      "ctaUrl": "/become-a-barber-arizona/",
       "body": [
-        "When searching for a barbershop in Scottsdale, most directories only point to crowded Old Town streets where parking takes longer than the lineup. Across North Scottsdale, Grayhawk, DC Ranch, and Kierland (85255), residents want master-level fades and straight-razor shaves without fighting downtown traffic.",
-        "What separates an average chain cut from a true North Scottsdale barbershop? Look for three details: consistent licensed barbers who remember your cowlicks and fade height, genuine steamed hot towels with hot-lather neck shaves, and transparent scheduling with zero rush.",
-        "Our #1 North Scottsdale pick — Fabulous Cuts in Grayhawk Plaza (20701 N. Scottsdale Rd, Suite 103C) — checks every box with an 8-person crew open 7 days a week, Men's cuts at $45, full Women's & Kids services, and a signature complimentary 1-minute massage after every cut."
-      ],
-      "ctaText": "Book Fabulous Cuts (Save $5 w/ SAVE5)",
-      "ctaUrl": "https://fabulous-cuts.pages.dev/contact?utm_source=barbershopinscottsdale&utm_medium=guide#booking-widget"
+        "Arizona regulates barbers through the unified Arizona Barbering and Cosmetology Board (bcb.az.gov). To qualify, applicants must be at least 18 years old (or 16+ with at least 2 years / 10 high school credits) and complete 1,200 hours at a Board-licensed barber school or an approved state apprenticeship.",
+        "After completing your 1,200 hours, you take both the NIC Written Examination ($100) and Practical Examination ($77) administered through Professional Credential Services (PCS), requiring a minimum 75% passing score on each.",
+        "Once both exams are passed, submit your initial $40 personal license application through the bcb.az.gov portal. Licenses renew every two years on your birthday ($80). Licensed out-of-state barbers in good standing can apply via reciprocity by sending official verification to reciprocity@bcb.az.gov and completing Arizona's Infection Protection & Law Review course."
+      ]
     },
     {
-      "id": "how-much-does-a-haircut-cost-scottsdale-az",
-      "title": "How Much Does a Men's Haircut, Skin Fade or Hot Towel Shave Cost in Scottsdale?",
-      "category": "Pricing Breakdown",
-      "readTime": "3 min read",
-      "date": "2026-12-26",
-      "neighborhood": "All Scottsdale",
-      "image": "./assets/cut-skin-fade-beard.jpg",
-      "summary": "Transparent 2027 Scottsdale grooming price benchmarks across men's cuts, skin fades, beard trims, grey blending, and royal hot-towel shaves.",
+      "id": "desert-hair-and-beard-care",
+      "slug": "/guides/desert-hair-and-beard-care/",
+      "category": "Hair & Beard Craft",
+      "neighborhood": "Scottsdale & Phoenix Metro",
+      "readTime": "6 min read",
+      "title": "Arizona Desert Grooming: Keeping Your Fade, Scalp & Beard Healthy in 110°F Dry Heat",
+      "summary": "Why Sonoran Desert humidity drops below 15% and strips natural sebum — plus the exact wash schedule, matte clay vs. pomade rules, and beard oil hydration routine Scottsdale master barbers recommend.",
+      "image": "assets/commercial-still-1.jpg",
+      "ctaText": "Read Full Desert Grooming Guide",
+      "ctaUrl": "/guides/desert-hair-and-beard-care/",
       "body": [
-        "Across Scottsdale, men's haircut pricing spans from $30 quick-clip chains to $75+ luxury spa lounges. For master-barber precision in North Scottsdale, the sweet spot for value and craftsmanship sits between $40 and $50 for a full haircut or skin fade.",
-        "Typical North Scottsdale master-barber benchmarks (verified at Fabulous Cuts in Grayhawk Plaza): Men's Haircut or Skin Fade $45 ($40 online with SAVE5), Senior or Buzz Cut $35, Shape Up $30, Beard Trim & Sculpt $35, Hot Towel Face or Head Shave $45, Grey Camouflage Color $40, and full Wash, Cut & Shave Package $100.",
-        "Families also benefit when a shop handles everyone under one roof: Kids & High-School cuts run $35 (custom razor designs from $15+), Women's cuts start at $45+, and Black Mask Facials are $35."
-      ],
-      "ctaText": "View Full Menu & Book Online",
-      "ctaUrl": "https://fabulous-cuts.pages.dev/?utm_source=barbershopinscottsdale&utm_medium=pricing_guide#services-menu"
+        "Scottsdale's arid climate pulls moisture from scalp skin and coarse facial hair faster than coastal or Midwest cities. Over-washing with harsh sulfate shampoos triggers flaky skin under fades and brittle, wiry beards.",
+        "Master barbers in North Scottsdale recommend shampooing 2–3 times per week (rinsing with cool-to-warm water on off days), applying 3–5 drops of jojoba or argan beard oil right after a warm shower while pores are open, and choosing breathable matte clays over heavy petroleum greases that melt in summer heat.",
+        "Pair daily moisture with a 14-to-21-day skin fade refresh and a monthly steamed hot-towel facial or black charcoal mask to clear desert dust and sunscreen buildup."
+      ]
     },
     {
-      "id": "arizona-desert-beard-and-fade-maintenance",
-      "title": "Desert Grooming Routine: Keeping Your Skin Fade & Beard Sharp in Scottsdale Heat",
-      "category": "Grooming Tips",
-      "readTime": "4 min read",
-      "date": "2026-12-22",
-      "neighborhood": "All Scottsdale",
-      "image": "./assets/commercial-still-1.jpg",
-      "summary": "Master barber advice on combating Sonoran desert dryness, extending a crisp skin fade, and preventing post-shave irritation.",
+      "id": "how-to-choose-scottsdale-barber",
+      "slug": "/guides/how-to-choose-a-scottsdale-barber/",
+      "category": "Neighborhoods",
+      "neighborhood": "All Scottsdale Areas",
+      "readTime": "7 min read",
+      "title": "How to Choose the Right Barbershop in Scottsdale (7-Point Master Barber Checklist)",
+      "summary": "From checking Arizona license display (#BAR / #SCOS) and Barbicide sanitation habits to testing consultation quality, clipper transition gradients, and chair consistency.",
+      "image": "assets/shop-floor-scottsdale.jpg",
+      "ctaText": "Read 7-Point Barber Checklist",
+      "ctaUrl": "/guides/how-to-choose-a-scottsdale-barber/",
       "body": [
-        "Scottsdale's low desert humidity pulls moisture out of your scalp, skin, and beard far faster than coastal cities. Without a simple routine, even a razor-sharp fade or sculpted beard can feel brittle within days.",
-        "1. Hydrate right after a warm shower: apply 3–5 drops of conditioning beard oil while pores are open to soften coarse hair and prevent desert skin flakiness.",
-        "2. Schedule a 20-minute Shape Up ($30) every 10–14 days between full skin fades to keep temple lines, sideburns, and necklines immaculate — and add a Black Mask Facial ($35) monthly to clear dry desert buildup."
-      ],
-      "ctaText": "Book a Beard Trim or Hot Towel Shave",
-      "ctaUrl": "https://fabulous-cuts.pages.dev/contact?utm_source=barbershopinscottsdale&utm_medium=desert_guide#booking-widget"
+        "A truly great barbershop reveals itself in the first 90 seconds. Look for visible Arizona Barbering & Cosmetology Board licenses at every active station, clean Barbicide jars with fresh blue disinfectant, fresh neck strips, and unhurried consultation questions before clippers ever turn on.",
+        "Evaluate photos of actual finished cuts (look closely at the fade transition around the parietal ridge and behind the ear — not just dramatic ring-light angles). A skilled barber cuts to your cowlicks, crown whorl, and head shape so your haircut grows out cleanly three weeks later.",
+        "Finally, match the shop's logistics to your schedule: confirm whether walk-ins are welcomed, check parking ease in Old Town vs. North Scottsdale plazas, and verify transparent pricing before sitting down."
+      ]
     },
     {
-      "id": "friday-nights-north-scottsdale-barbershop-comedy",
-      "title": "Unique Things to Do Friday Night in North Scottsdale: Cuts by Day, Live Comedy by Night",
-      "category": "Scottsdale Culture",
-      "readTime": "3 min read",
-      "date": "2026-12-18",
-      "neighborhood": "North Scottsdale / Grayhawk",
-      "image": "./assets/comedy-crowd-inside.jpg",
-      "summary": "Discover Grayhawk Plaza's hidden Friday night gem where a 4.9-star barbershop transforms into an intimate stand-up comedy & entrepreneur lounge.",
+      "id": "barbershop-vs-salon-scottsdale",
+      "slug": "/guides/barbershop-vs-salon-scottsdale/",
+      "category": "Hair & Beard Craft",
+      "neighborhood": "Scottsdale",
+      "readTime": "5 min read",
+      "title": "Barbershop vs. Hair Salon in Scottsdale: Which One Fits Your Hair Type & Goals?",
+      "summary": "Understanding clipper-over-comb tapering, straight-razor neck shaves, long scissor layering, and Arizona's legal scope difference between licensed barbers and cosmetologists.",
+      "image": "assets/cut-skin-fade-beard.jpg",
+      "ctaText": "Compare Barbershop vs. Salon",
+      "ctaUrl": "/guides/barbershop-vs-salon-scottsdale/",
       "body": [
-        "Looking for something genuinely memorable in North Scottsdale on a Friday evening beyond standard dinner spots? At 6:00 PM every Friday, Fabulous Cuts at 20701 N. Scottsdale Rd, Suite 103C transforms into The Fabulous Comedy Experience.",
-        "Doors and Scottsdale entrepreneur networking open at 6:00 PM MST, followed by pro stand-up comics, open-mic keyword prize challenges, local food sponsors like Barro's Pizza, and live broadcast on F.E. TV from 7:00 PM to 10:00 PM (18+).",
-        "Grab a fresh cut in the afternoon and stay for the laughs — General Admission seats start at $20, with Front-Row Barber Chair VIP pairs ($65) and 4-guest VIP Lounge Tables ($120)."
-      ],
-      "ctaText": "Reserve Friday Comedy Seats",
-      "ctaUrl": "https://thefabulousexperience.com/events?utm_source=barbershopinscottsdale&utm_medium=blog"
+        "In Arizona, only licensed barbers are legally trained and authorized to perform traditional straight-razor face and neck shaves. Barbers also specialize in tight clipper graduation, skin fades, beard geometry, and structured short-to-medium cuts.",
+        "Hair salons and cosmetologists traditionally focus on longer layered scissor cuts, dimensional color, balayage, and blowouts. Modern hybrid shops in Scottsdale — including several full-service North Scottsdale studios — employ cross-trained master barbers and stylists under one roof so men, women, and families get both worlds.",
+        "Rule of thumb: choose a barbershop for fades, tapers, buzzes, straight-razor shaves, and beard work; choose a scissor specialist or hybrid barbershop-salon when growing hair past 4–5 inches or adding color."
+      ]
+    },
+    {
+      "id": "fade-and-guard-chart",
+      "slug": "/haircut-styles-and-fade-guide/",
+      "category": "Hair & Beard Craft",
+      "neighborhood": "Craft Reference",
+      "readTime": "7 min read",
+      "title": "The Complete Haircut, Fade & Clipper Guard Chart (Exactly What to Tell Your Barber)",
+      "summary": "Never guess guard numbers again: exact millimeter lengths from #000 foil zero to #8, plus Low vs. Mid vs. High vs. Drop vs. Burst fades and beard-to-face-shape pairing.",
+      "image": "assets/cut-real-4.jpg",
+      "ctaText": "Open Interactive Guard & Fade Guide",
+      "ctaUrl": "/haircut-styles-and-fade-guide/",
+      "body": [
+        "Most haircut misunderstandings happen because 'short on the sides' means a #1 skin fade to one person and a #4 scissor taper to someone else. Learning clipper guard numbers (#0.5 = 1.5mm, #1 = 3mm, #2 = 6mm, #3 = 10mm, #4 = 13mm) gives your barber exact specs immediately.",
+        "Equally important is choosing the fade height (low, mid, high, or drop behind the ear) and how you want the neckline finished (tapered natural grow-out vs. crisp blocked edge).",
+        "Explore our full interactive Guard Chart & Style Glossary to walk into any Scottsdale shop with crystal-clear terminology."
+      ]
+    },
+    {
+      "id": "open-barbershop-arizona",
+      "slug": "/open-a-barbershop-arizona/",
+      "category": "Shop Business",
+      "neighborhood": "Arizona Statewide",
+      "readTime": "8 min read",
+      "title": "Opening & Scaling a Barbershop in Arizona: Establishment Licenses, Booth Rental & Chair Math",
+      "summary": "From Arizona Board shop licensing and Maricopa County compliance to booth rental vs. commission economics, plus an interactive chair income calculator.",
+      "image": "assets/grayhawk-plaza-aerial.jpg",
+      "ctaText": "Open Shop Business Guide & Calculator",
+      "ctaUrl": "/open-a-barbershop-arizona/",
+      "body": [
+        "Before unlocking your doors in Scottsdale or anywhere in Maricopa County, your physical space needs an Arizona Barbering & Cosmetology Board Establishment License, municipal business & zoning approval, proper plumbing/sanitation stations, and clean inspection readiness.",
+        "Financially, every shop owner must choose between W-2/1099 Commission (typically 50/50 to 60/40 split with shop marketing & supplies covered), Weekly Booth Rental ($175–$350/week in Scottsdale depending on plaza tier), or a Hybrid model.",
+        "Use our interactive Chair Profitability Calculator on the Open a Barbershop page to model weekly cuts, average ticket, tips, and split take-home."
+      ]
+    },
+    {
+      "id": "barber-tools-sanitation",
+      "slug": "/barber-tools-and-sanitation/",
+      "category": "Barber Career & Licensing",
+      "neighborhood": "Craft Reference",
+      "readTime": "6 min read",
+      "title": "Master Barber Kit Breakdown & Arizona Board Sanitation Standards",
+      "summary": "Adjustable vs. detachable clippers, zero-gapped trimmers, Japanese convex shears, Feather razors, and exact EPA hospital-grade disinfection protocols every Arizona barber must follow.",
+      "image": "assets/cut-razor-design-tvs.jpg",
+      "ctaText": "Read Tools & Sanitation Guide",
+      "ctaUrl": "/barber-tools-and-sanitation/",
+      "body": [
+        "Great barbering starts with well-maintained steel and strict hygiene. Every working station relies on an adjustable taper clipper, a precision detail trimmer, a dual-foil shaver, 5.5\" to 7\" Japanese convex shears, thinning/texturizing shears, and a replaceable-blade straight razor.",
+        "Under Arizona infection control rules, non-porous tools must be cleaned of hair/debris with soap and water BEFORE full immersion in an EPA-registered bactericidal, fungicidal, and virucidal disinfectant (like properly mixed Barbicide) for the full manufacturer contact time.",
+        "Porous items (neck strips, single-use razor blades) are strictly one-client-only and disposed into sharps or covered receptacles immediately."
+      ]
+    },
+    {
+      "id": "scottsdale-pricing-etiquette",
+      "slug": "/pricing-and-etiquette/",
+      "category": "Neighborhoods",
+      "neighborhood": "Greater Scottsdale",
+      "readTime": "5 min read",
+      "title": "Scottsdale Barbershop Pricing Benchmarks, Tipping Guide & Chair Etiquette (2026–2027)",
+      "summary": "What a real haircut, skin fade, beard trim, or hot towel shave costs across North Scottsdale, Old Town, Kierland, Desert Ridge, and Palm Valley — plus fair tipping etiquette.",
+      "image": "assets/comedy-crowd-inside.jpg",
+      "ctaText": "View Full Pricing & Etiquette Guide",
+      "ctaUrl": "/pricing-and-etiquette/",
+      "body": [
+        "Across Greater Scottsdale, a quality standard men's haircut or skin fade averages $40–$55 in neighborhood plazas (North Scottsdale, McCormick Ranch, Desert Ridge, Palm Valley) and $55–$80+ in boutique Old Town and Scottsdale Quarter parlors.",
+        "Standard barbershop tipping in Arizona runs 18%–25% for thorough craft, consistency, and extra touches like hot-lather neck shaves or steamed towels.",
+        "Good chair etiquette builds lifelong barber relationships: arrive with clean, product-free hair, give at least 4–12 hours notice if rescheduling, and bring 1–2 reference photos showing realistic hair texture."
+      ]
     }
   ]
 }
