@@ -1,9 +1,11 @@
-// a/app.mjs — Barbershop in Scottsdale ProtectJS v3.1 Live Directory, Open-Meteo Weather, Leaflet Map & Tools
+// a/app.mjs — Barbershop in Scottsdale ProtectJS v3.1 Live Directory, Unclaimed->Fabulous Cuts Lead Concierge,
+// Stripe Partner Claim Sync, Open-Meteo Weather, Leaflet 43-Shop Map & Tools
 import { createSignal } from './protect.signals.esm.js';
 import { defineContract, createBoundary, email as emailRule } from './protect.boundary.esm.js';
 
 const BASE = document.documentElement.dataset.base || '.';
 const DEFAULT_AREA = document.documentElement.dataset.defaultArea || 'All';
+const FLAGSHIP_HUB_ORIGIN = 'https://fabulous-cuts.pages.dev';
 
 const areaSig = createSignal(DEFAULT_AREA, 'string');
 const serviceSig = createSignal('All', 'string');
@@ -16,9 +18,24 @@ let allShops = [];
 let allArticles = [];
 let liveMapInstance = null;
 let liveMarkersLayer = null;
+let claimedSlugs = new Set(['fabulous-cuts']);
+let flagshipConfig = {
+  name: 'Fabulous Cuts',
+  bookingUrl: `${FLAGSHIP_HUB_ORIGIN}/contact`,
+  promoCode: 'SAVE5',
+  payPerLeadPriceUsd: 15,
+  monthlyPlanPriceUsd: 149,
+};
 
 function esc(s) {
   return String(s || '').replace(/[&<>'"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+}
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 function normalizeName(str) {
@@ -27,6 +44,13 @@ function normalizeName(str) {
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\b(the|barbershop|barber|shop|scottsdale|az|llc)\b/g, '')
     .trim();
+}
+
+function isShopClaimed(shop) {
+  if (!shop) return false;
+  if (shop.featured) return true;
+  const slug = slugify(shop.id || shop.name);
+  return claimedSlugs.has(slug) || claimedSlugs.has(slugify(shop.name));
 }
 
 function resolveImg(path) {
@@ -73,7 +97,6 @@ function evaluateShopOpenStatus(shop, az) {
   }
   const sched = shop.schedule && shop.schedule[String(az.dayIdx)];
   if (!sched) {
-    // Standard AZ daytime barbershop heuristic if no explicit hours block
     if (az.dayIdx >= 2 && az.dayIdx <= 6 && az.decimalHour >= 9 && az.decimalHour < 17) {
       return { state: 'likely', label: 'Typical AZ Hours', cls: 'status-open-now' };
     }
@@ -87,6 +110,39 @@ function evaluateShopOpenStatus(shop, az) {
     return { state: 'open', label: 'Open Now · AZ', cls: 'status-open-now' };
   }
   return { state: 'closed', label: 'Closed Now', cls: 'status-closed-now' };
+}
+
+/* ============================================================================
+   LIVE SYNC: FETCH CLAIMED ACTIVE PARTNERS FROM FABULOUS CUTS FOUNDATION HUB
+   ============================================================================ */
+async function syncClaimedPartnersFromHub() {
+  try {
+    const res = await fetch(`${FLAGSHIP_HUB_ORIGIN}/api/directory-partners?public=1`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data?.ok) return;
+
+    if (Array.isArray(data.claimedSlugs)) {
+      claimedSlugs = new Set(['fabulous-cuts', ...data.claimedSlugs.map(slugify)]);
+    }
+    if (data.flagship) {
+      flagshipConfig = {
+        ...flagshipConfig,
+        name: data.flagship.name || flagshipConfig.name,
+        promoCode: data.flagship.promoCode || flagshipConfig.promoCode,
+        bookingUrl: data.flagship.bookingUrl?.startsWith('http')
+          ? data.flagship.bookingUrl
+          : `${FLAGSHIP_HUB_ORIGIN}${data.flagship.bookingUrl || '/contact'}`,
+      };
+    }
+    if (data.pricing) {
+      flagshipConfig.payPerLeadPriceUsd = data.pricing.payPerLeadPriceUsd || flagshipConfig.payPerLeadPriceUsd;
+      flagshipConfig.monthlyPlanPriceUsd = data.pricing.monthlyPlanPriceUsd || flagshipConfig.monthlyPlanPriceUsd;
+    }
+    renderDirectory();
+  } catch {
+    // Graceful default: only Fabulous Cuts is claimed flagship
+  }
 }
 
 /* ============================================================================
@@ -133,7 +189,7 @@ async function initLiveDesertWeather() {
    ============================================================================ */
 async function enrichFromLiveApi() {
   try {
-    const res = await fetch(`${BASE === '.' ? '' : ''}/api/directory-live`);
+    const res = await fetch('/api/directory-live');
     if (!res.ok) return;
     const data = await res.json();
     if (!data || !data.liveEnriched || !data.shops) return;
@@ -167,6 +223,170 @@ async function enrichFromLiveApi() {
 }
 
 /* ============================================================================
+   SCOTTSDALE CONCIERGE LEAD MODAL
+   - Unclaimed shops: clearly states we cannot contact them directly, showcases
+     public info, strongly recommends Fabulous Cuts ($5 OFF — SAVE5), and routes
+     the customer lead straight to Fabulous Cuts' Foundation backend (/api/leads)!
+   - Claimed shops: submits directly through Fabulous Cuts' Lead Distribution Hub
+     to route straight to that paying claimed partner!
+   ============================================================================ */
+function openLeadConciergeModal(shopId) {
+  const shop = allShops.find((s) => s.id === shopId);
+  const modal = document.getElementById('lead-concierge-modal');
+  const bodyEl = document.getElementById('lead-concierge-content');
+  if (!shop || !modal || !bodyEl) return;
+
+  const claimed = isShopClaimed(shop);
+  const fcBookingHref = `${flagshipConfig.bookingUrl}?ref=barbershopinscottsdale&promo=${encodeURIComponent(flagshipConfig.promoCode)}&from_shop=${encodeURIComponent(shop.id)}`;
+  const claimHref = `${BASE}/list-your-shop/?shop=${encodeURIComponent(shop.name)}&area=${encodeURIComponent(shop.areaName)}`;
+
+  bodyEl.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;">
+      <div>
+        <span class="badge ${claimed ? 'badge-sage' : ''}">${claimed ? '✓ Verified Claimed Partner' : 'Directory Listing · Unclaimed'}</span>
+        <h2 class="h2" style="margin:0.55rem 0 0.25rem;font-size:1.5rem;">${esc(shop.name)}</h2>
+        <div style="font-size:0.84rem;color:var(--muted);">${esc(shop.address)} &middot; ${esc(shop.hours)}</div>
+      </div>
+      <button type="button" id="close-concierge-modal" style="background:transparent;border:none;color:var(--muted);font-size:2rem;line-height:1;cursor:pointer;">&times;</button>
+    </div>
+
+    ${
+      !claimed
+        ? `
+      <div style="background:#FDF4EE;border:1px solid rgba(184,74,39,0.35);border-left:4px solid var(--copper);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1.15rem;">
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.3rem;">Direct Concierge Notice</div>
+        <p style="margin:0 0 0.6rem;font-size:0.88rem;color:var(--ink);">
+          <strong>${esc(shop.name)}</strong> is a great Scottsdale barbershop and their public info is shown above &mdash; however, they haven't connected direct booking to our Scottsdale Concierge Network yet, so <strong>we cannot contact them directly on your behalf</strong>.
+        </p>
+        <p style="margin:0 0 0.85rem;font-size:0.88rem;color:var(--ink);">
+          <strong>We DO have a direct priority partnership with <span style="color:var(--copper);">Fabulous Cuts</span> (4.9★ &middot; 475+ Google Reviews &middot; Grayhawk Plaza, North Scottsdale)</strong> &mdash; master barbers, precision skin fades, hot-towel shaves, and instant online booking with <strong>$5 OFF (Code: ${esc(flagshipConfig.promoCode)})</strong>.
+        </p>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+          <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="font-size:0.8rem;padding:0.68rem 1.1rem;">Book Directly at Fabulous Cuts ($5 Off · ${esc(flagshipConfig.promoCode)}) &rarr;</a>
+          <a href="${esc(mapsUrl(shop))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.76rem;padding:0.62rem 0.9rem;">View ${esc(shop.name)} on Maps</a>
+        </div>
+      </div>
+      <h3 class="h3" style="margin:0 0 0.35rem;font-size:1.05rem;">Or Have Fabulous Cuts Scottsdale Contact You Right Away</h3>
+      <p style="margin:0 0 1rem;font-size:0.84rem;color:var(--muted);">Leave your details below and the Fabulous Cuts concierge team will lock in your chair and apply your $5 welcome discount.</p>
+    `
+        : `
+      <div style="background:#ECFDF5;border:1px solid rgba(45,106,79,0.35);border-left:4px solid var(--sage);border-radius:8px;padding:0.9rem 1.1rem;margin-bottom:1.1rem;">
+        <strong style="color:var(--sage);">✓ Verified Claimed Partner:</strong> Submit your request below and it will be routed directly to <strong>${esc(shop.name)}</strong> via our Scottsdale Lead Distribution Hub.
+      </div>
+    `
+    }
+
+    <form id="concierge-lead-form" style="display:grid;gap:0.85rem;">
+      <input type="text" id="cl-hp" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" />
+      <div class="grid-2" style="gap:0.8rem;">
+        <div><label for="cl-name">Your Name *</label><input id="cl-name" required placeholder="Full name" /></div>
+        <div><label for="cl-phone">Mobile Phone *</label><input id="cl-phone" type="tel" required placeholder="(480) 555-0199" /></div>
+      </div>
+      <div class="grid-2" style="gap:0.8rem;">
+        <div><label for="cl-email">Email Address</label><input id="cl-email" type="email" placeholder="you@domain.com" /></div>
+        <div>
+          <label for="cl-service">Desired Service *</label>
+          <select id="cl-service">
+            <option value="Men's Haircut / Skin Fade">Men's Haircut / Skin Fade ($45)</option>
+            <option value="Haircut + Beard Sculpt & Razor Lineup">Haircut + Beard Sculpt &amp; Razor Lineup</option>
+            <option value="Traditional Hot Towel Straight-Razor Shave">Traditional Hot Towel Straight-Razor Shave</option>
+            <option value="Beard Trim & Lineup">Beard Trim &amp; Lineup</option>
+            <option value="Kids / Family Haircut">Kids / Family Haircut</option>
+            <option value="Women's / Executive Cut & Styling">Women's / Executive Cut &amp; Styling</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="cl-time">Preferred Day / Time</label>
+        <input id="cl-time" placeholder="e.g., Today afternoon, Tomorrow morning, This Friday" />
+      </div>
+      <button type="submit" id="cl-submit-btn" class="btn btn-copper" style="width:100%;padding:0.85rem;">
+        ${claimed ? `Send Direct Request to ${esc(shop.name)} &rarr;` : `Send Priority Request to Fabulous Cuts Scottsdale ($5 Off) &rarr;`}
+      </button>
+      <div id="cl-status" style="font-size:0.86rem;font-weight:700;min-height:1.2rem;"></div>
+    </form>
+
+    ${
+      !claimed
+        ? `<div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);font-size:0.78rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <span>Own <strong>${esc(shop.name)}</strong>?</span>
+            <a href="${esc(claimHref)}" style="color:var(--copper);font-weight:800;">Claim this shop via Fabulous Cuts to receive leads directly &rarr;</a>
+          </div>`
+        : ''
+    }
+  `;
+
+  modal.classList.add('open');
+  document.getElementById('close-concierge-modal')?.addEventListener('click', () => modal.classList.remove('open'));
+
+  const form = document.getElementById('concierge-lead-form');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('cl-submit-btn');
+    const status = document.getElementById('cl-status');
+    const name = document.getElementById('cl-name')?.value.trim() || '';
+    const phone = document.getElementById('cl-phone')?.value.trim() || '';
+    const email = document.getElementById('cl-email')?.value.trim() || '';
+    const service = document.getElementById('cl-service')?.value || 'Haircut';
+    const preferredTime = document.getElementById('cl-time')?.value.trim() || 'Flexible';
+    const hp = document.getElementById('cl-hp')?.value || '';
+
+    if (!name || (!phone && !email)) {
+      if (status) {
+        status.textContent = 'Please enter your name and phone number or email.';
+        status.style.color = '#B84A27';
+      }
+      return;
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending to Scottsdale Concierge...'; }
+    try {
+      const res = await fetch(`${FLAGSHIP_HUB_ORIGIN}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'directory_lead',
+          website_hp: hp,
+          name,
+          phone,
+          email,
+          service,
+          preferredTime,
+          requestedShopSlug: shop.id,
+          requestedShopName: shop.name,
+          requestedArea: shop.areaName,
+          sourceSite: window.location.origin,
+          sourcePage: window.location.pathname,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok) {
+        if (status) {
+          status.style.color = '#2D6A4F';
+          status.innerHTML = data.claimed
+            ? `✓ Sent directly to <strong>${esc(data.routedTo || shop.name)}</strong>! They will reach out shortly.`
+            : `✓ Request received by <strong>Fabulous Cuts Scottsdale</strong>! Want an instant chair right now? <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--copper);text-decoration:underline;">Book online with code ${esc(flagshipConfig.promoCode)} &rarr;</a>`;
+        }
+        form.reset();
+      } else {
+        throw new Error(data?.error || 'Could not reach booking hub');
+      }
+    } catch {
+      if (status) {
+        status.style.color = '#2D6A4F';
+        status.innerHTML = `Opening <strong>Fabulous Cuts Scottsdale</strong> booking desk directly — use code <strong>${esc(flagshipConfig.promoCode)}</strong> for $5 OFF!`;
+      }
+      window.open(fcBookingHref, '_blank', 'noopener');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = claimed ? `Send Direct Request to ${shop.name} →` : 'Send Priority Request to Fabulous Cuts Scottsdale ($5 Off) →';
+      }
+    }
+  });
+}
+
+/* ============================================================================
    LIVE FEATURE 3: INTERACTIVE 43-SHOP SCOTTSDALE MAP (LEAFLET + OPENSTREETMAP)
    ============================================================================ */
 function updateLiveMap(filteredShops) {
@@ -189,23 +409,28 @@ function updateLiveMap(filteredShops) {
   for (const s of filteredShops) {
     if (typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
     const status = evaluateShopOpenStatus(s, az);
+    const claimed = isShopClaimed(s);
     const marker = window.L.circleMarker([s.lat, s.lng], {
-      radius: s.featured ? 10 : 7,
-      fillColor: s.featured ? '#B84A27' : '#14171D',
+      radius: s.featured ? 11 : claimed ? 9 : 7,
+      fillColor: s.featured ? '#B84A27' : claimed ? '#2D6A4F' : '#14171D',
       color: s.featured ? '#FFFFFF' : '#F2A88B',
       weight: s.featured ? 3 : 2,
       opacity: 1,
       fillOpacity: 0.92,
     });
     marker.bindPopup(`
-      <div style="font-family:Inter,sans-serif;min-width:200px;">
-        <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#B84A27;">${esc(s.areaName)}</div>
+      <div style="font-family:Inter,sans-serif;min-width:210px;">
+        <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#B84A27;">${esc(s.areaName)} ${claimed ? '· ✓ Claimed Partner' : '· Unclaimed Listing'}</div>
         <strong style="font-size:14px;color:#14171D;">${esc(s.name)}</strong>
         <div style="font-size:12px;color:#4B5563;margin:3px 0;">${esc(s.address)}</div>
         <div style="font-size:11px;font-weight:700;color:${status.state === 'open' || status.state === 'likely' ? '#166534' : '#6B7280'};margin-bottom:6px;">${esc(status.label)} &middot; ${esc(s.priceRange || '$$')}</div>
-        <div style="display:flex;gap:6px;">
-          ${s.bookingUrl ? `<a href="${esc(s.bookingUrl)}" target="_blank" rel="noopener noreferrer" style="background:#B84A27;color:#FFF;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Book / Site</a>` : ''}
-          <a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" style="background:#14171D;color:#FFF;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Directions</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${
+            s.featured
+              ? `<a href="${esc(flagshipConfig.bookingUrl)}" target="_blank" rel="noopener noreferrer" style="background:#B84A27;color:#FFF;padding:5px 9px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Book Online (SAVE5)</a>`
+              : `<button type="button" onclick="window.__openBisConcierge('${esc(s.id)}')" style="background:#B84A27;color:#FFF;padding:5px 9px;border-radius:4px;border:none;cursor:pointer;font-size:11px;font-weight:700;">Request Chair</button>`
+          }
+          <a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" style="background:#14171D;color:#FFF;padding:5px 9px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Map</a>
         </div>
       </div>
     `);
@@ -219,6 +444,8 @@ function updateLiveMap(filteredShops) {
     liveMapInstance.setView(bounds[0], 13);
   }
 }
+
+window.__openBisConcierge = openLeadConciergeModal;
 
 function renderDirectory() {
   const grid = document.getElementById('bis-shops-grid');
@@ -259,8 +486,8 @@ function renderDirectory() {
     grid.innerHTML = `
       <div class="card" style="grid-column:1/-1;text-align:center;padding:2.5rem;">
         <h3 class="h3">No barbershops match that exact filter right now</h3>
-        <p style="color:var(--muted);margin-bottom:1.25rem;">Try clearing "Open Now" or resetting your search filters, or add a local shop to the Scottsdale &amp; Valley directory for free.</p>
-        <a href="${BASE}/list-your-shop/" class="btn btn-copper">+ Submit a Barbershop</a>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Try clearing "Open Now" or resetting your search filters, or claim/list a local shop through Fabulous Cuts.</p>
+        <a href="${BASE}/list-your-shop/" class="btn btn-copper">+ List or Claim Your Shop</a>
       </div>`;
     return;
   }
@@ -268,10 +495,11 @@ function renderDirectory() {
   grid.innerHTML = list
     .map((s) => {
       const status = evaluateShopOpenStatus(s, az);
+      const claimed = isShopClaimed(s);
       const claimHref = `${BASE}/list-your-shop/?shop=${encodeURIComponent(s.name)}&area=${encodeURIComponent(s.areaName)}`;
-      const primaryBtn = s.bookingUrl
-        ? `<a href="${esc(s.bookingUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${s.featured ? 'btn-copper' : 'btn-slate'}" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">${esc(s.ctaLabel || 'Visit Website')} &rarr;</a>`
-        : `<a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" class="btn btn-slate" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">Directions &amp; Reviews &rarr;</a>`;
+      const primaryBtn = s.featured
+        ? `<a href="${esc(flagshipConfig.bookingUrl)}?ref=barbershopinscottsdale&promo=${encodeURIComponent(flagshipConfig.promoCode)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">${esc(s.ctaLabel || 'Book Online (Code: SAVE5)')} &rarr;</a>`
+        : `<button type="button" class="btn ${claimed ? 'btn-copper' : 'btn-slate'} bis-request-chair" data-shop-id="${esc(s.id)}" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">${claimed ? 'Request Appointment' : 'Check Availability / Book'} &rarr;</button>`;
       const ratingBadge = s.liveRating
         ? `<span class="badge badge-sage" style="background:#FFFBEB;color:#92400E;border-color:rgba(217,119,6,0.35);">★ ${esc(s.liveRating)} (${esc(s.liveReviewCount || 0)})</span>`
         : '';
@@ -280,7 +508,7 @@ function renderDirectory() {
         <article class="card ${s.featured ? 'card-featured' : ''}" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
           <div style="position:relative;aspect-ratio:16/9;background:#14171D;overflow:hidden;border-bottom:1px solid var(--border);">
             <img src="${esc(resolveImg(s.image))}" alt="${esc(s.name)} — ${esc(s.areaName)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;" />
-            <span class="badge ${s.featured ? '' : 'badge-slate'}" style="position:absolute;top:0.7rem;left:0.7rem;background:${s.featured ? '#B84A27' : 'rgba(255,255,255,0.95)'};color:${s.featured ? '#FFF' : '#14171D'};border:none;">${esc(s.badge)}</span>
+            <span class="badge ${s.featured ? '' : 'badge-slate'}" style="position:absolute;top:0.7rem;left:0.7rem;background:${s.featured ? '#B84A27' : claimed ? '#2D6A4F' : 'rgba(255,255,255,0.95)'};color:${s.featured || claimed ? '#FFF' : '#14171D'};border:none;">${esc(s.featured ? s.badge : claimed ? '✓ Claimed Partner' : s.badge)}</span>
             <span class="status-open-pill ${status.cls}" style="position:absolute;top:0.7rem;right:0.7rem;">&bull; ${esc(status.label)}</span>
             ${s.walkIns ? `<span class="badge badge-sage" style="position:absolute;bottom:0.7rem;right:0.7rem;background:rgba(233,245,238,0.95);">Walk-Ins Welcome</span>` : ''}
           </div>
@@ -301,15 +529,21 @@ function renderDirectory() {
               <a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.6rem 0.78rem;font-size:0.76rem;">Map</a>
             </div>
             ${
-              !s.featured
-                ? `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--muted);">Own this shop? <a href="${claimHref}" style="color:var(--copper);font-weight:700;">Claim or update listing</a></div>`
-                : `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--sage);font-weight:700;">✓ Verified Active Partner &middot; ${esc(s.phone)}</div>`
+              !s.featured && !claimed
+                ? `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--muted);">Own this shop? <a href="${claimHref}" style="color:var(--copper);font-weight:700;">Claim via Fabulous Cuts to unlock direct leads</a></div>`
+                : s.featured
+                  ? `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--sage);font-weight:700;">✓ Verified Priority Partner &middot; ${esc(s.phone)}</div>`
+                  : `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--sage);font-weight:700;">✓ Verified Claimed Partner &middot; Direct Lead Routing Active</div>`
             }
           </div>
         </article>
       `;
     })
     .join('');
+
+  grid.querySelectorAll('.bis-request-chair').forEach((btn) => {
+    btn.addEventListener('click', () => openLeadConciergeModal(btn.dataset.shopId));
+  });
 }
 
 function renderGuides() {
@@ -501,7 +735,9 @@ function initGuardChart() {
 }
 
 /* ============================================================================
-   PROTECTJS BOUNDARY-VALIDATED SHOP LISTING / CLAIM FORM (/list-your-shop/)
+   PROTECTJS SHOP CLAIM / LISTING INTAKE (/list-your-shop/)
+   -> Posts directly to Fabulous Cuts Scottsdale (/api/directory-partners) so
+      Fabulous Cuts manages approval, Stripe billing (PPL or Monthly), and routing!
    ============================================================================ */
 function initListingForm() {
   const form = document.getElementById('shop-listing-form');
@@ -510,7 +746,6 @@ function initListingForm() {
   const params = new URLSearchParams(window.location.search);
   if (params.get('shop') && document.getElementById('ls-shop')) {
     document.getElementById('ls-shop').value = params.get('shop');
-    if (document.getElementById('ls-type')) document.getElementById('ls-type').value = 'Claim / Update Existing Listing';
   }
   if (params.get('area') && document.getElementById('ls-area')) {
     const sel = document.getElementById('ls-area');
@@ -526,16 +761,17 @@ function initListingForm() {
     email: emailRule(),
     area: 'string',
     address: 'string',
-    listingType: 'string',
+    billingModel: 'string',
   });
   const validate = createBoundary(ListingContract, (d) => ({ ok: true, d }), {
     onViolation: 'return',
     fallback: { ok: false },
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const status = document.getElementById('ls-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
     const payload = {
       shopName: document.getElementById('ls-shop')?.value.trim() || '',
       ownerName: document.getElementById('ls-owner')?.value.trim() || '',
@@ -546,44 +782,79 @@ function initListingForm() {
       website: document.getElementById('ls-website')?.value.trim() || '',
       hours: document.getElementById('ls-hours')?.value.trim() || '',
       services: document.getElementById('ls-services')?.value.trim() || '',
-      listingType: document.getElementById('ls-type')?.value || 'Free Directory Listing',
+      billingModel: document.getElementById('ls-type')?.value || 'pay_per_lead',
       notes: document.getElementById('ls-notes')?.value.trim() || '',
     };
 
     const res = validate(payload);
     if (!res || !res.ok || payload.shopName.length < 2 || payload.address.length < 5) {
       if (status) {
-        status.textContent = 'Please complete your shop name, contact name, valid email, and full street address.';
+        status.textContent = 'Please complete your shop name, contact name, valid business email, and full street address.';
         status.style.color = '#B84A27';
       }
       return;
     }
 
-    const subject = encodeURIComponent(`[BarbershopInScottsdale.com] ${payload.listingType} — ${payload.shopName} (${payload.area})`);
-    const body = encodeURIComponent(
-      [
-        `Listing Request Type: ${payload.listingType}`,
-        `Shop Name: ${payload.shopName}`,
-        `Owner / Contact: ${payload.ownerName}`,
-        `Email: ${payload.email}`,
-        `Phone: ${payload.phone || 'N/A'}`,
-        `Area: ${payload.area}`,
-        `Address: ${payload.address}`,
-        `Website / Booking URL: ${payload.website || 'N/A'}`,
-        `Hours: ${payload.hours || 'N/A'}`,
-        `Specialties / Services: ${payload.services || 'N/A'}`,
-        ``,
-        `Additional Notes / Bio:`,
-        payload.notes || '(none)',
-      ].join('\n')
-    );
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Connecting to Fabulous Cuts Partner Desk...'; }
 
-    if (status) {
-      status.textContent = '✓ Listing validated via ProtectJS! Opening your submission email to contact@thefabulousexperience.com...';
-      status.style.color = '#2D6A4F';
+    try {
+      const apiRes = await fetch(`${FLAGSHIP_HUB_ORIGIN}/api/directory-partners`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'claim_request',
+          shopName: payload.shopName,
+          ownerName: payload.ownerName,
+          ownerEmail: payload.email,
+          ownerPhone: payload.phone,
+          areaName: payload.area,
+          address: payload.address,
+          website: payload.website,
+          hours: payload.hours,
+          services: payload.services,
+          billingModel: payload.billingModel,
+          notes: payload.notes,
+          sourceDirectory: window.location.origin,
+          returnUrl: window.location.href,
+        }),
+      });
+      const data = await apiRes.json().catch(() => ({}));
+      if (apiRes.ok && data?.ok) {
+        if (status) {
+          status.style.color = '#2D6A4F';
+          status.innerHTML = `✓ <strong>Claim submitted to Fabulous Cuts Scottsdale!</strong> Your partner profile for <strong>${esc(payload.shopName)}</strong> is queued for Stripe activation. Once active, client leads for your shop will route directly to <strong>${esc(payload.email)}</strong>. <a href="${FLAGSHIP_HUB_ORIGIN}/contact" target="_blank" rel="noopener noreferrer" style="color:var(--copper);text-decoration:underline;">Message Fabulous Cuts Desk &rarr;</a>`;
+        }
+        form.reset();
+        return;
+      }
+      throw new Error(data?.error || 'Hub unavailable');
+    } catch {
+      // Fallback: open Fabulous Cuts partner contact email directly
+      const subject = encodeURIComponent(`[BarbershopInScottsdale Claim] ${payload.shopName} (${payload.area}) — ${payload.billingModel}`);
+      const body = encodeURIComponent(
+        [
+          `Billing Model Requested: ${payload.billingModel}`,
+          `Shop Name: ${payload.shopName}`,
+          `Owner / Contact: ${payload.ownerName}`,
+          `Email: ${payload.email}`,
+          `Phone: ${payload.phone || 'N/A'}`,
+          `Area: ${payload.area}`,
+          `Address: ${payload.address}`,
+          `Website: ${payload.website || 'N/A'}`,
+          `Hours: ${payload.hours || 'N/A'}`,
+          `Services: ${payload.services || 'N/A'}`,
+          `Notes: ${payload.notes || '(none)'}`,
+        ].join('\n')
+      );
+      if (status) {
+        status.textContent = '✓ Validated via ProtectJS! Connecting your claim request directly to Fabulous Cuts (contact@thefabulousexperience.com)...';
+        status.style.color = '#2D6A4F';
+      }
+      window.location.href = `mailto:contact@thefabulousexperience.com?subject=${subject}&body=${body}`;
+      form.reset();
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Shop Listing →'; }
     }
-    window.location.href = `mailto:contact@thefabulousexperience.com?subject=${subject}&body=${body}`;
-    form.reset();
   });
 }
 
@@ -614,6 +885,7 @@ async function boot() {
   initChairIncomeCalculator();
   initGuardChart();
   initListingForm();
+  syncClaimedPartnersFromHub();
   enrichFromLiveApi();
 
   document.getElementById('bis-search-input')?.addEventListener('input', (e) => {
@@ -651,6 +923,10 @@ async function boot() {
   const modal = document.getElementById('guide-modal');
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('open');
+  });
+  const leadModal = document.getElementById('lead-concierge-modal');
+  leadModal?.addEventListener('click', (e) => {
+    if (e.target === leadModal) leadModal.classList.remove('open');
   });
 }
 

@@ -70,32 +70,37 @@
         <div class="breadcrumb"><a href="../">Home</a> / List Your Barbershop</div>
         <div class="grid-2" style="gap:2.5rem;align-items:start;">
           <div>
-            <span class="kicker">Open Scottsdale &amp; Valley Shop Submissions</span>
-            <h1 class="h1">List or Claim Your Barbershop</h1>
-            <p class="lead">BarbershopInScottsdale.com is built to be the single most useful grooming and barbering resource in Arizona. Any licensed barbershop in Scottsdale, Paradise Valley, Desert Ridge, Palm Valley, Cave Creek, Arcadia, Tempe, or Fountain Hills can submit or update their listing.</p>
+            <span class="kicker">Scottsdale Partner Network &bull; Powered by Fabulous Cuts</span>
+            <h1 class="h1">Claim Your Barbershop &amp; Unlock Direct Client Leads</h1>
+            <p class="lead">BarbershopInScottsdale.com connects thousands of high-intent local searchers with Scottsdale barbershops. <strong>Until a barbershop claims and activates their listing, all client booking requests automatically route to our flagship partner, Fabulous Cuts Scottsdale.</strong> Claim your shop below to connect directly with our Fabulous Cuts Partner Desk and activate Stripe lead routing.</p>
 
-            <div class="card" style="margin-bottom:1rem;">
-              <span class="badge badge-sage">Free Community Listing</span>
-              <h3 class="h3" style="margin-top:0.55rem;">Standard Directory Profile — $0</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Includes your verified shop name, street address, neighborhood page placement, hours, service tags, and direct website/booking link.</p>
+            <div class="card card-featured" style="margin-bottom:1rem;">
+              <span class="badge">Pay Only for Real Local Clients</span>
+              <h3 class="h3" style="margin-top:0.55rem;">Pay-Per-Lead Partner (Billed via Stripe)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Pay only the configured Stripe per-lead rate whenever a verified local client requests your shop. Receive instant email alerts with 1-click Stripe unlock (or pre-fund lead credits for instant automatic delivery).</p>
             </div>
-            <div class="card card-featured">
-              <span class="badge">High-Intent Local Leads</span>
-              <h3 class="h3" style="margin-top:0.55rem;">Featured Neighborhood Partner</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Top-of-page featured placement in your neighborhood guide, custom shop photography, promo-code callout, and priority booking CTA for Scottsdale searchers.</p>
+            <div class="card" style="margin-bottom:1rem;">
+              <span class="badge badge-sage">Unlimited Direct Routing</span>
+              <h3 class="h3" style="margin-top:0.55rem;">Monthly Claimed Partner Plan (Billed via Stripe)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">One flat monthly Stripe subscription unlocks unlimited direct client leads for your claimed shop, your Verified Partner badge, custom shop photography, and priority neighborhood placement.</p>
+            </div>
+            <div class="card" style="background:var(--surface-alt);">
+              <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.35rem;">Direct Partner Desk</div>
+              <p style="margin:0 0 0.7rem;font-size:0.88rem;color:var(--ink);">All partner onboarding, Stripe billing setup, and lead distribution is managed directly through <strong>Fabulous Cuts Scottsdale</strong>.</p>
+              <a href="https://fabulous-cuts.pages.dev/contact?subject=Directory%20Shop%20Claim" target="_blank" rel="noopener noreferrer" class="btn btn-slate" style="font-size:0.78rem;padding:0.6rem 1rem;">Contact Fabulous Cuts Partner Desk &rarr;</a>
             </div>
           </div>
 
           <div class="card" style="padding:2rem;">
-            <h2 class="h2" style="font-size:1.5rem;margin-bottom:0.4rem;">Submit Shop Information</h2>
-            <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1.25rem;">Validated via ProtectJS. Our editorial desk reviews every submission within 48 hours.</p>
+            <h2 class="h2" style="font-size:1.5rem;margin-bottom:0.4rem;">Claim Your Shop via Fabulous Cuts</h2>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1.25rem;">Submitted directly into the Fabulous Cuts Lead &amp; Partner Distribution Hub. Once approved and active in Stripe, leads for your barbershop route straight to your inbox.</p>
             <form id="shop-listing-form" style="display:grid;gap:1rem;">
               <div>
-                <label for="ls-type">Request Type *</label>
+                <label for="ls-type">Partner Billing Plan (Stripe) *</label>
                 <select id="ls-type">
-                  <option value="Free Directory Listing">Free Directory Listing (Add New Shop)</option>
-                  <option value="Claim / Update Existing Listing">Claim / Update Existing Listing</option>
-                  <option value="Featured Neighborhood Partner">Featured Neighborhood Partner Inquiry</option>
+                  <option value="pay_per_lead">Claim Shop — Pay-Per-Lead (Set in Stripe)</option>
+                  <option value="monthly_subscription">Claim Shop — Monthly Partner Plan (Unlimited Direct Leads via Stripe)</option>
+                  <option value="featured_partner">Featured Neighborhood Partner + Monthly Direct Leads</option>
                 </select>
               </div>
               <div class="grid-2" style="gap:0.9rem;">
@@ -143,6 +148,10 @@
 
   <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Guide Preview">
     <div class="modal-card" id="guide-modal-content"></div>
+  </div>
+
+  <div id="lead-concierge-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Scottsdale Barbershop Concierge Lead Request">
+    <div class="modal-card" id="lead-concierge-content" style="max-width:680px;"></div>
   </div>
 
   <footer class="site-footer">
