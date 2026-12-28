@@ -1,0 +1,73 @@
+{
+  "updated": "2026-12-28",
+  "articles": [
+    {
+      "id": "north-scottsdale-grayhawk-barbershop-guide-2027",
+      "title": "The 2027 Guide to Finding the Best Barbershop in North Scottsdale & Grayhawk",
+      "category": "Neighborhood Guide",
+      "readTime": "4 min read",
+      "date": "2026-12-28",
+      "neighborhood": "North Scottsdale / Grayhawk",
+      "image": "./assets/grayhawk-plaza-aerial.jpg",
+      "summary": "Why North Scottsdale, Grayhawk, and DC Ranch locals are skipping Old Town parking headaches for master barbers along North Scottsdale Road.",
+      "body": [
+        "When searching for a barbershop in Scottsdale, most directories only point to crowded Old Town streets where parking takes longer than the lineup. Across North Scottsdale, Grayhawk, DC Ranch, and Kierland (85255), residents want master-level fades and straight-razor shaves without fighting downtown traffic.",
+        "What separates an average chain cut from a true North Scottsdale barbershop? Look for three details: consistent licensed barbers who remember your cowlicks and fade height, genuine steamed hot towels with hot-lather neck shaves, and transparent scheduling with zero rush.",
+        "Our #1 North Scottsdale pick — Fabulous Cuts in Grayhawk Plaza (20701 N. Scottsdale Rd, Suite 103C) — checks every box with an 8-person crew open 7 days a week, Men's cuts at $45, full Women's & Kids services, and a signature complimentary 1-minute massage after every cut."
+      ],
+      "ctaText": "Book Fabulous Cuts (Save $5 w/ SAVE5)",
+      "ctaUrl": "https://fabulous-cuts.pages.dev/contact?utm_source=barbershopinscottsdale&utm_medium=guide#booking-widget"
+    },
+    {
+      "id": "how-much-does-a-haircut-cost-scottsdale-az",
+      "title": "How Much Does a Men's Haircut, Skin Fade or Hot Towel Shave Cost in Scottsdale?",
+      "category": "Pricing Breakdown",
+      "readTime": "3 min read",
+      "date": "2026-12-26",
+      "neighborhood": "All Scottsdale",
+      "image": "./assets/cut-skin-fade-beard.jpg",
+      "summary": "Transparent 2027 Scottsdale grooming price benchmarks across men's cuts, skin fades, beard trims, grey blending, and royal hot-towel shaves.",
+      "body": [
+        "Across Scottsdale, men's haircut pricing spans from $30 quick-clip chains to $75+ luxury spa lounges. For master-barber precision in North Scottsdale, the sweet spot for value and craftsmanship sits between $40 and $50 for a full haircut or skin fade.",
+        "Typical North Scottsdale master-barber benchmarks (verified at Fabulous Cuts in Grayhawk Plaza): Men's Haircut or Skin Fade $45 ($40 online with SAVE5), Senior or Buzz Cut $35, Shape Up $30, Beard Trim & Sculpt $35, Hot Towel Face or Head Shave $45, Grey Camouflage Color $40, and full Wash, Cut & Shave Package $100.",
+        "Families also benefit when a shop handles everyone under one roof: Kids & High-School cuts run $35 (custom razor designs from $15+), Women's cuts start at $45+, and Black Mask Facials are $35."
+      ],
+      "ctaText": "View Full Menu & Book Online",
+      "ctaUrl": "https://fabulous-cuts.pages.dev/?utm_source=barbershopinscottsdale&utm_medium=pricing_guide#services-menu"
+    },
+    {
+      "id": "arizona-desert-beard-and-fade-maintenance",
+      "title": "Desert Grooming Routine: Keeping Your Skin Fade & Beard Sharp in Scottsdale Heat",
+      "category": "Grooming Tips",
+      "readTime": "4 min read",
+      "date": "2026-12-22",
+      "neighborhood": "All Scottsdale",
+      "image": "./assets/commercial-still-1.jpg",
+      "summary": "Master barber advice on combating Sonoran desert dryness, extending a crisp skin fade, and preventing post-shave irritation.",
+      "body": [
+        "Scottsdale's low desert humidity pulls moisture out of your scalp, skin, and beard far faster than coastal cities. Without a simple routine, even a razor-sharp fade or sculpted beard can feel brittle within days.",
+        "1. Hydrate right after a warm shower: apply 3–5 drops of conditioning beard oil while pores are open to soften coarse hair and prevent desert skin flakiness.",
+        "2. Schedule a 20-minute Shape Up ($30) every 10–14 days between full skin fades to keep temple lines, sideburns, and necklines immaculate — and add a Black Mask Facial ($35) monthly to clear dry desert buildup."
+      ],
+      "ctaText": "Book a Beard Trim or Hot Towel Shave",
+      "ctaUrl": "https://fabulous-cuts.pages.dev/contact?utm_source=barbershopinscottsdale&utm_medium=desert_guide#booking-widget"
+    },
+    {
+      "id": "friday-nights-north-scottsdale-barbershop-comedy",
+      "title": "Unique Things to Do Friday Night in North Scottsdale: Cuts by Day, Live Comedy by Night",
+      "category": "Scottsdale Culture",
+      "readTime": "3 min read",
+      "date": "2026-12-18",
+      "neighborhood": "North Scottsdale / Grayhawk",
+      "image": "./assets/comedy-crowd-inside.jpg",
+      "summary": "Discover Grayhawk Plaza's hidden Friday night gem where a 4.9-star barbershop transforms into an intimate stand-up comedy & entrepreneur lounge.",
+      "body": [
+        "Looking for something genuinely memorable in North Scottsdale on a Friday evening beyond standard dinner spots? At 6:00 PM every Friday, Fabulous Cuts at 20701 N. Scottsdale Rd, Suite 103C transforms into The Fabulous Comedy Experience.",
+        "Doors and Scottsdale entrepreneur networking open at 6:00 PM MST, followed by pro stand-up comics, open-mic keyword prize challenges, local food sponsors like Barro's Pizza, and live broadcast on F.E. TV from 7:00 PM to 10:00 PM (18+).",
+        "Grab a fresh cut in the afternoon and stay for the laughs — General Admission seats start at $20, with Front-Row Barber Chair VIP pairs ($65) and 4-guest VIP Lounge Tables ($120)."
+      ],
+      "ctaText": "Reserve Friday Comedy Seats",
+      "ctaUrl": "https://thefabulousexperience.com/events?utm_source=barbershopinscottsdale&utm_medium=blog"
+    }
+  ]
+}

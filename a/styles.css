@@ -1,0 +1,117 @@
+/* a/styles.css — Barbershop in Scottsdale Local SEO & Partner Directory */
+:root {
+  --bg: #0A0B0E;
+  --surface: #13151B;
+  --surface-alt: #0E1015;
+  --border: #252935;
+  --crimson: #C81E2B;
+  --crimson-hover: #E63946;
+  --gold: #D4AF37;
+  --gold-soft: #E9CE7B;
+  --ink: #F5F6FA;
+  --muted: #A6ACB9;
+  --max: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+.topbar {
+  background: linear-gradient(90deg, #5F1018 0%, #1F1711 50%, #5F1018 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.55rem 1.5rem; font-size: 0.82rem; font-weight: 700; text-align: center;
+}
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10, 11, 14, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid #222632;
+}
+.header-inner {
+  max-width: var(--max); margin: 0 auto; padding: 0.9rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; font-weight: 900; letter-spacing: 0.04em; font-size: 0.96rem; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px rgba(200,30,43,0.7); }
+.nav { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #D4D8E2; }
+.nav a:hover, .nav a.active { color: var(--gold-soft); }
+
+.sec { padding: clamp(3.5rem, 6vw, 5rem) 0; border-bottom: 1px solid #1E212B; }
+.sec-alt { background: var(--surface-alt); }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; font-weight: 800;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 0.7rem;
+}
+.kicker::before { content: ""; width: 20px; height: 2px; background: var(--crimson); }
+.h1 { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 1rem; }
+.h2 { font-size: clamp(1.7rem, 3.4vw, 2.55rem); font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 0.9rem; }
+.lead { font-size: 1.04rem; color: #C9CED9; max-width: 720px; margin: 0 0 1.65rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.8rem 1.35rem; border-radius: 3px; font-size: 0.8rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.09em; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.18s;
+}
+.btn-crimson { background: var(--crimson); color: #FFF; }
+.btn-crimson:hover { background: var(--crimson-hover); transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: #0A0B0E; }
+.btn-gold:hover { background: var(--gold-soft); }
+.btn-outline { background: transparent; color: var(--ink); border-color: rgba(212,175,55,0.42); }
+.btn-outline:hover { background: rgba(212,175,55,0.12); border-color: var(--gold-soft); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: rgba(212, 175, 55, 0.42); transform: translateY(-2px); }
+.card-featured { border-top: 3px solid var(--crimson); background: linear-gradient(180deg, #1A161B 0%, #13151B 100%); }
+
+.badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 0.25rem 0.6rem; border-radius: 2px;
+  background: rgba(200,30,43,0.18); color: #FF858D; border: 1px solid rgba(200,30,43,0.45);
+}
+.badge-gold { background: rgba(212,175,55,0.14); color: var(--gold-soft); border-color: rgba(212,175,55,0.45); }
+
+.pill-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.pill {
+  padding: 0.5rem 0.9rem; font-size: 0.78rem; font-weight: 700; border-radius: 3px; cursor: pointer;
+  background: #13151B; color: #D4D8E2; border: 1px solid #2A2F3D;
+}
+.pill.active { background: var(--crimson); color: #FFF; border-color: var(--crimson); }
+
+input, select, textarea {
+  width: 100%; padding: 0.78rem 0.9rem; background: #0A0B0E; color: var(--ink);
+  border: 1px solid #2D3242; border-radius: 3px; font-family: inherit; font-size: 0.93rem;
+}
+label { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 0.35rem; }
+
+.price-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.price-table th, .price-table td { padding: 0.78rem 0.9rem; border-bottom: 1px solid #222632; text-align: left; }
+.price-table th { color: var(--gold-soft); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 1000;
+  display: none; align-items: center; justify-content: center; padding: 1.25rem;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #13151B; border: 1px solid #2F3444; border-radius: 6px;
+  max-width: 740px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2rem;
+}
+
+.site-footer { background: #060709; padding: 3rem 0; font-size: 0.85rem; color: var(--muted); }

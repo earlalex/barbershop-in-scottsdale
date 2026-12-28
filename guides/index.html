@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-base="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scottsdale Grooming Blog &amp; Local Guides | BarbershopInScottsdale.com</title>
+  <meta name="description" content="Ongoing local Scottsdale barbershop guides, haircut pricing breakdowns, Arizona desert beard tips, and North Scottsdale neighborhood spotlights." />
+  <link rel="canonical" href="https://barbershopinscottsdale.com/guides" />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../a/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>BarbershopInScottsdale.com</span></a>
+      <nav class="nav">
+        <a href="../">Directory</a>
+        <a href="../north-scottsdale">North Scottsdale</a>
+        <a href="../old-town-scottsdale">Old Town</a>
+        <a href="./" class="active">Local Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="kicker">Evergreen Local SEO Content Hub</span>
+      <h1 class="h1">Scottsdale Grooming Guides &amp; Blog</h1>
+      <p class="lead">Local pricing benchmarks, desert hair &amp; beard care, neighborhood spotlights, and Scottsdale culture — updated continuously via our modular static guide engine.</p>
+
+      <div class="pill-bar">
+        <button type="button" class="pill active" data-cat-filter="All">All Guides</button>
+        <button type="button" class="pill" data-cat-filter="Neighborhood Guide">Neighborhood Guides</button>
+        <button type="button" class="pill" data-cat-filter="Pricing Breakdown">Pricing</button>
+        <button type="button" class="pill" data-cat-filter="Grooming Tips">Grooming Tips</button>
+        <button type="button" class="pill" data-cat-filter="Scottsdale Culture">Scottsdale Culture</button>
+      </div>
+
+      <div id="bis-guides-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Local Grooming Guide">
+    <div id="guide-modal-content" class="modal-card"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <span>&copy; 2026 BarbershopInScottsdale.com</span>
+      <a href="../">&larr; Back to Directory</a>
+    </div>
+  </footer>
+
+  <script type="module" src="../a/app.mjs"></script>
+</body>
+</html>
