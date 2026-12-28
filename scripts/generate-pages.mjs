@@ -55,6 +55,7 @@ function shell({ base = '.', route = '/', activeNav = '', activeArea = '', defau
   <link rel="shortcut icon" href="${base}/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="${base}/apple-touch-icon.png" />
   <link rel="stylesheet" href="${base}/a/styles.css" />
+  ${route === '/' || route === '/directory/' ? `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>` : ''}
   ${schemaJson ? `<script type="application/ld+json">\n${schemaJson}\n  </script>` : ''}
 </head>
 <body>
@@ -76,6 +77,12 @@ function shell({ base = '.', route = '/', activeNav = '', activeArea = '', defau
       <div class="area-strip-inner">
         <span class="area-strip-label">Areas (${shops.length} Shops):</span>
         ${areas.map((a) => `<a href="${base}/${a.slug}/" class="area-chip-link ${activeArea === a.slug ? 'active' : ''}">${esc(a.shortName)}</a>`).join('\n        ')}
+      </div>
+    </div>
+    <div class="live-desert-bar" aria-live="polite">
+      <div class="live-desert-inner">
+        <span id="bis-live-weather-text"><span class="live-pulse-dot"></span><strong>Scottsdale Live (AZ MST)</strong></span>
+        <span id="bis-live-grooming-tip" style="color:#CBD5E1;">Desert grooming tip loading...</span>
       </div>
     </div>
   </header>
@@ -122,6 +129,7 @@ ${bodyHtml}
       </div>
       <div style="border-top:1px solid #242934;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;font-size:0.78rem;color:#8D95A5;">
         <span>&copy; 2026 BarbershopInScottsdale.com &mdash; Greater Scottsdale &amp; Arizona Barbering Resource.</span>
+        <span>Live weather via Open-Meteo &middot; Maps via OpenStreetMap/Leaflet &middot; Regional photography licensed via Wikimedia Commons &amp; Openverse (CC/PD) + verified partner submissions.</span>
         <span>Listings compiled for public discovery. Shop owners: <a href="${base}/list-your-shop/" style="color:#F2A88B;">submit updates or claim your page</a>.</span>
       </div>
     </div>
@@ -185,11 +193,17 @@ writePage('/', shell({
             <div style="background:#FFF;border:1px solid var(--border);border-radius:8px;padding:0.9rem 1.1rem;margin-top:-2.2rem;margin-left:1rem;margin-right:1rem;position:relative;box-shadow:0 8px 24px rgba(20,23,29,0.08);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
               <div>
                 <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--copper);">#1 Featured North Scottsdale Partner</div>
-                <strong style="font-size:0.96rem;">Fabulous Cuts &middot; Grayhawk Plaza (8 Barbers)</strong>
+                <strong style="font-size:0.96rem;">Fabulous Cuts &middot; Grayhawk Plaza &middot; North Scottsdale</strong>
               </div>
               <a href="./north-scottsdale/" class="btn btn-copper" style="padding:0.5rem 0.9rem;font-size:0.75rem;">Explore North Scottsdale &rarr;</a>
             </div>
           </div>
+        </div>
+        <div class="photo-gallery-strip" aria-label="Scottsdale & Arizona Barbering Photography">
+          <div class="photo-tile"><img src="./assets/photos/scottsdale-old-town.jpg" alt="Old Town Scottsdale shopping and barbershop district" loading="lazy" /><div class="photo-tile-cap">Old Town Scottsdale (85251)</div></div>
+          <div class="photo-tile"><img src="./assets/photos/scottsdale-camelback.jpg" alt="Camelback Mountain skyline over Paradise Valley and Scottsdale" loading="lazy" /><div class="photo-tile-cap">Camelback &amp; Paradise Valley</div></div>
+          <div class="photo-tile"><img src="./assets/photos/barbershop-interior-modern.jpg" alt="Classic multi-chair barbershop craft interior" loading="lazy" /><div class="photo-tile-cap">Traditional Chair Craft</div></div>
+          <div class="photo-tile"><img src="./assets/photos/barber-tools-clippers.jpg" alt="Barber shears, clippers and precision grooming tools" loading="lazy" /><div class="photo-tile-cap">Shears, Fades &amp; Straight Razors</div></div>
         </div>
         <div class="stat-strip">
           <div class="stat-box"><div class="stat-val">${shops.length}</div><div class="stat-lbl">Verified Local Shops</div></div>
@@ -214,6 +228,9 @@ writePage('/', shell({
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;">
             <input id="bis-search-input" type="search" placeholder="Search by shop name, ZIP (85255, 85251, 85050, 85395), fade, beard, shave..." style="flex:1;min-width:240px;" />
             <label style="display:inline-flex;align-items:center;gap:0.45rem;margin:0;cursor:pointer;white-space:nowrap;">
+              <input id="bis-opennow-toggle" type="checkbox" style="width:auto;" /> Open Now (AZ)
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:0.45rem;margin:0;cursor:pointer;white-space:nowrap;">
               <input id="bis-walkin-toggle" type="checkbox" style="width:auto;" /> Walk-Ins Welcome Only
             </label>
           </div>
@@ -223,8 +240,17 @@ writePage('/', shell({
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.82rem;color:var(--muted);">
             <span id="bis-results-count">Loading verified barbershops...</span>
+            <span id="bis-api-status-badge" style="color:var(--sage);font-weight:700;">&bull; Live Arizona Hours &amp; OpenStreetMap Active</span>
             <span>Want your shop featured or updated? <a href="./list-your-shop/" style="color:var(--copper);font-weight:700;">Submit it here &rarr;</a></span>
           </div>
+        </div>
+
+        <div class="live-map-shell">
+          <div class="live-map-header">
+            <span>Interactive Greater Scottsdale &amp; Valley Barbershop Map (${shops.length} Locations)</span>
+            <span style="font-weight:600;color:var(--muted);">Click any pin for hours, pricing &amp; Google Maps directions</span>
+          </div>
+          <div id="bis-live-map"></div>
         </div>
 
         <div id="bis-shops-grid" class="grid-3" data-limit="9"></div>
@@ -353,6 +379,9 @@ writePage('/directory/', shell({
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;">
             <input id="bis-search-input" type="search" placeholder="Filter by shop name, address, ZIP, skin fade, hot towel shave, beard..." style="flex:1;min-width:240px;" />
             <label style="display:inline-flex;align-items:center;gap:0.45rem;margin:0;cursor:pointer;white-space:nowrap;">
+              <input id="bis-opennow-toggle" type="checkbox" style="width:auto;" /> Open Now (AZ)
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:0.45rem;margin:0;cursor:pointer;white-space:nowrap;">
               <input id="bis-walkin-toggle" type="checkbox" style="width:auto;" /> Walk-Ins Welcome Only
             </label>
           </div>
@@ -372,6 +401,13 @@ writePage('/directory/', shell({
 
     <section class="sec sec-alt" style="padding-top:2.25rem;">
       <div class="wrap">
+        <div class="live-map-shell">
+          <div class="live-map-header">
+            <span>Interactive Filtered Directory Map</span>
+            <span id="bis-api-status-badge" style="color:var(--sage);">&bull; Live Arizona Hours &amp; OpenStreetMap Active</span>
+          </div>
+          <div id="bis-live-map"></div>
+        </div>
         <div id="bis-shops-grid" class="grid-3"></div>
       </div>
     </section>

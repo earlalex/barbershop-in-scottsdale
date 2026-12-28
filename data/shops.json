@@ -17,12 +17,52 @@
       "hours": "Mon–Thu 9 AM–7 PM · Fri–Sat 9 AM–5 PM · Sun 10 AM–5 PM",
       "priceRange": "$30–$100 ($45 Men's Cut / Skin Fade)",
       "walkIns": true,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Sculpting", "Hot Towel Shaves", "Women's Haircuts", "Kids Cuts", "Facials & Waxing"],
-      "summary": "Full-service 8-barber North Scottsdale staple led by Master Barber Boris Shakarov (18+ years, AZ #BAR-003193). Every haircut includes a steamed hot towel and complimentary 1-minute massage, plus 9 in-shop HD TVs and a Friday night stand-up comedy lounge (6–10 PM).",
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Sculpting",
+        "Hot Towel Shaves",
+        "Women's Haircuts",
+        "Kids Cuts",
+        "Facials & Waxing"
+      ],
+      "summary": "Full-service North Scottsdale barbershop staple led by Master Barber Boris Shakarov & Maria Shakarov (18+ years, AZ #BAR-003193). Every haircut includes a steamed hot towel and complimentary 1-minute massage, plus 9 in-shop HD TVs and seamless multi-service online booking.",
       "website": "https://fabulous-cuts.pages.dev",
       "bookingUrl": "https://fabulous-cuts.pages.dev/contact",
       "ctaLabel": "Book Online (Code: SAVE5)",
-      "image": "assets/commercial-still-15.jpg"
+      "image": "assets/shop-floor-scottsdale.jpg",
+      "lat": 33.6739,
+      "lng": -111.9255,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          17
+        ],
+        "6": [
+          9,
+          17
+        ]
+      }
     },
     {
       "id": "real-mens-barber-shop",
@@ -39,11 +79,18 @@
       "hours": "Call or check online for current chair hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Beard Trims", "Hot Towel Shaves", "Lineups"],
+      "services": [
+        "Men's Haircuts",
+        "Beard Trims",
+        "Hot Towel Shaves",
+        "Lineups"
+      ],
       "summary": "Classic, no-nonsense North Scottsdale neighborhood barbershop near Pinnacle Peak and Grayhawk specializing in traditional men's cuts, clean lineups, beard detailing, and straight-razor shaves.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.6857,
+      "lng": -111.9225
     },
     {
       "id": "elevate-barber-shop",
@@ -60,11 +107,18 @@
       "hours": "Appointment & walk-in hours vary by barber",
       "priceRange": "$$",
       "walkIns": false,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Sculpting", "Tapers"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Sculpting",
+        "Tapers"
+      ],
       "summary": "Modern North Scottsdale grooming shop positioned along the Pima Road and DC Ranch corridor, offering tailored scissor work, crisp skin fades, and detailed beard trims.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.6809,
+      "lng": -111.9417
     },
     {
       "id": "garys-barber-shop",
@@ -81,11 +135,18 @@
       "hours": "Check shop website for daily hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Classic Cuts", "Beard Trims", "Senior Cuts"],
+      "services": [
+        "Men's Haircuts",
+        "Classic Cuts",
+        "Beard Trims",
+        "Senior Cuts"
+      ],
       "summary": "Established local barbershop serving the McDowell Mountain Ranch, DC Ranch, and Frank Lloyd Wright corridor with consistent traditional cuts and personal neighborhood service.",
       "website": "https://garysbarbershopaz.com",
       "bookingUrl": "https://garysbarbershopaz.com",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/barber-beard-shave.jpg",
+      "lat": 33.6589,
+      "lng": -111.9392
     },
     {
       "id": "goat-haircuts-scottsdale",
@@ -102,11 +163,49 @@
       "hours": "Open 7 days (confirm seasonal hours online)",
       "priceRange": "$$–$$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Beard Trims", "Hot Towel Shaves", "Scalp Treatments"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Beard Trims",
+        "Hot Towel Shaves",
+        "Scalp Treatments"
+      ],
       "summary": "Sports-lounge men's grooming shop serving North Scottsdale, Raintree, and Kierland with tiered grooming packages, steamed towels, shampoo service, and straight-razor finishes.",
       "website": "https://goathaircuts.com",
       "bookingUrl": "https://goathaircuts.com",
-      "image": "assets/commercial-still-28.jpg"
+      "image": "assets/photos/scottsdale-waterfront.jpg",
+      "lat": 33.6563,
+      "lng": -111.9086,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          18
+        ],
+        "6": [
+          9,
+          18
+        ]
+      }
     },
     {
       "id": "refined-barbershop-quarter",
@@ -123,11 +222,19 @@
       "hours": "Daily retail hours (appointments recommended)",
       "priceRange": "$$$",
       "walkIns": false,
-      "services": ["Skin Fades", "Men's Haircuts", "Long Hair Styling", "Beard Sculpting", "Hot Towel Shaves"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Long Hair Styling",
+        "Beard Sculpting",
+        "Hot Towel Shaves"
+      ],
       "summary": "Upscale barbershop situated right inside Scottsdale Quarter blending classic barber craftsmanship with modern styling, precision fades, beard care, and hot towel shaves.",
       "website": "https://refinedbarbershopaz.com",
       "bookingUrl": "https://refinedbarbershopaz.com",
-      "image": "assets/cut-skin-fade-beard.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.6248,
+      "lng": -111.9166
     },
     {
       "id": "nicks-kierland-barber-shop",
@@ -144,11 +251,19 @@
       "hours": "Weekday & Saturday service",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Hot Towel Shaves", "Facial Massage", "Shampoo"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Hot Towel Shaves",
+        "Facial Massage",
+        "Shampoo"
+      ],
       "summary": "Convenient Airpark and Kierland barbershop known for old-school VIP straight-razor shaves, sharp fades, shampoo treatments, and welcoming neighborhood execution.",
       "website": "https://nickkierlandbarber.com",
       "bookingUrl": "https://nickkierlandbarber.com",
-      "image": "assets/commercial-still-1.jpg"
+      "image": "assets/photos/barber-beard-shave.jpg",
+      "lat": 33.6363,
+      "lng": -111.9228
     },
     {
       "id": "vs-barbershop-promenade",
@@ -165,11 +280,49 @@
       "hours": "Open 7 days (confirm online)",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Hot Towel Shaves", "Beard Trims", "Kids Cuts", "Facials"],
+      "services": [
+        "Men's Haircuts",
+        "Hot Towel Shaves",
+        "Beard Trims",
+        "Kids Cuts",
+        "Facials"
+      ],
       "summary": "Vintage-styled Scottsdale Promenade barbershop offering traditional straight-razor shaves, classic men's cuts, father-and-son visits, and mustache/beard detailing.",
       "website": "https://vbarbershop.com",
       "bookingUrl": "https://vbarbershop.com",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/scottsdale-waterfront.jpg",
+      "lat": 33.6315,
+      "lng": -111.942,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          18
+        ],
+        "6": [
+          9,
+          18
+        ]
+      }
     },
     {
       "id": "floyds-99-scottsdale",
@@ -186,11 +339,19 @@
       "hours": "Extended weekday & weekend hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Beard Trims", "Color", "Hot Lather Neck Shave"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Beard Trims",
+        "Color",
+        "Hot Lather Neck Shave"
+      ],
       "summary": "High-energy modern barbershop along North Scottsdale Road offering full-spectrum haircuts, tapers, beard shaping, and signature hot-lather neck shaves.",
       "website": "https://floydsbarbershop.com",
       "bookingUrl": "https://floydsbarbershop.com",
-      "image": "assets/cut-razor-design-tvs.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.6095,
+      "lng": -111.9395
     },
     {
       "id": "nineveh-barbershop",
@@ -207,11 +368,18 @@
       "hours": "Check online booking calendar",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Beard Sculpting", "Razor Lineups", "Men's Haircuts"],
+      "services": [
+        "Skin Fades",
+        "Beard Sculpting",
+        "Razor Lineups",
+        "Men's Haircuts"
+      ],
       "summary": "Precision-driven barbershop positioned between Kierland and North Phoenix delivering detailed razor fades, crisp beard lineups, and modern men's cuts.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.6069,
+      "lng": -111.9089
     },
     {
       "id": "whos-next-barber-shop",
@@ -228,11 +396,19 @@
       "hours": "Check website for daily chair availability",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Trims", "Kids Cuts", "Lineups"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Trims",
+        "Kids Cuts",
+        "Lineups"
+      ],
       "summary": "Community-focused Scottsdale shop near Shea Boulevard and Loop 101 serving Airpark professionals and local families with crisp fades and classic cuts.",
       "website": "https://whosnextbarber.com",
       "bookingUrl": "https://whosnextbarber.com",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/barber-beard-shave.jpg",
+      "lat": 33.637,
+      "lng": -111.8981
     },
     {
       "id": "blurred-lines-main",
@@ -249,11 +425,19 @@
       "hours": "Appointments & select walk-ins",
       "priceRange": "$$–$$$",
       "walkIns": false,
-      "services": ["Skin Fades", "Lineups", "Hot Towel Shaves", "Beard Sculpting", "Men's Haircuts"],
+      "services": [
+        "Skin Fades",
+        "Lineups",
+        "Hot Towel Shaves",
+        "Beard Sculpting",
+        "Men's Haircuts"
+      ],
       "summary": "Positioned in the heart of Old Town Scottsdale's Main Street Arts District, known for surgical skin fades, crisp lineups, and traditional hot-towel straight-razor shaves.",
       "website": "https://blurredlinesbarbershop.com",
       "bookingUrl": "https://blurredlinesbarbershop.com",
-      "image": "assets/cut-skin-fade-beard.jpg"
+      "image": "assets/photos/scottsdale-old-town.jpg",
+      "lat": 33.4942,
+      "lng": -111.9169
     },
     {
       "id": "the-manner-barbershop",
@@ -270,11 +454,18 @@
       "hours": "Appointment recommended",
       "priceRange": "$$$",
       "walkIns": false,
-      "services": ["Executive Cuts", "Scissor Work", "Hot Towel Shaves", "Beard Grooming"],
+      "services": [
+        "Executive Cuts",
+        "Scissor Work",
+        "Hot Towel Shaves",
+        "Beard Grooming"
+      ],
       "summary": "Intimate Old Town Scottsdale barbershop pairing classic gentleman's scissor craftsmanship with modern executive grooming and unhurried hot-towel treatments.",
       "website": "https://themannerbarbershop.com",
       "bookingUrl": "https://themannerbarbershop.com",
-      "image": "assets/commercial-still-15.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.5057,
+      "lng": -111.9231
     },
     {
       "id": "cut-throat-barbershoppe",
@@ -291,11 +482,18 @@
       "hours": "Check online booking schedule",
       "priceRange": "$$$",
       "walkIns": false,
-      "services": ["Hot Towel Shaves", "Skin Fades", "Beard Sculpting", "VIP Grooming Packages"],
+      "services": [
+        "Hot Towel Shaves",
+        "Skin Fades",
+        "Beard Sculpting",
+        "VIP Grooming Packages"
+      ],
       "summary": "Upscale Old Town lounge barbershop blending classic straight-razor rituals, detailed beard work, and a lively pre-evening Scottsdale hospitality vibe.",
       "website": "https://cutthroatbarbershoppe.com",
       "bookingUrl": "https://cutthroatbarbershoppe.com",
-      "image": "assets/commercial-still-28.jpg"
+      "image": "assets/photos/barber-shave-craft.jpg",
+      "lat": 33.5009,
+      "lng": -111.9423
     },
     {
       "id": "vs-barbershop-old-town",
@@ -312,11 +510,49 @@
       "hours": "Open 7 days (confirm online)",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Hot Towel Shaves", "Beard Trims", "Kids Cuts"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Hot Towel Shaves",
+        "Beard Trims",
+        "Kids Cuts"
+      ],
       "summary": "Retro heritage barbershop in Old Town Scottsdale offering traditional haircuts, royal straight-razor shaves, beard shaping, and hot lather finishes.",
       "website": "https://vbarbershop.com",
       "bookingUrl": "https://vbarbershop.com",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.4789,
+      "lng": -111.9398,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          18
+        ],
+        "6": [
+          9,
+          18
+        ]
+      }
     },
     {
       "id": "keep-it-cut-old-town",
@@ -333,11 +569,18 @@
       "hours": "Daily appointments & memberships",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Unlimited Cut Memberships", "Beard Trims"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Unlimited Cut Memberships",
+        "Beard Trims"
+      ],
       "summary": "Popular Valley grooming destination recognized for reliable maintenance fades, streamlined online check-in, and monthly unlimited-cut membership options.",
       "website": "https://keepitcut.com",
       "bookingUrl": "https://keepitcut.com",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/scottsdale-old-town.jpg",
+      "lat": 33.4763,
+      "lng": -111.9092
     },
     {
       "id": "keep-it-cut-desert-ridge",
@@ -354,11 +597,18 @@
       "hours": "Daily Marketplace hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Beard Trims", "Maintenance Memberships"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Beard Trims",
+        "Maintenance Memberships"
+      ],
       "summary": "Located right inside Desert Ridge Marketplace, offering convenient fades, maintenance trims, and unlimited haircut memberships minutes west of North Scottsdale.",
       "website": "https://keepitcut.com",
       "bookingUrl": "https://keepitcut.com",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/scottsdale-waterfront.jpg",
+      "lat": 33.6758,
+      "lng": -111.9684
     },
     {
       "id": "exclusively-mens-desert-ridge",
@@ -375,11 +625,19 @@
       "hours": "Appointment recommended",
       "priceRange": "$$–$$$",
       "walkIns": false,
-      "services": ["Men's Haircuts", "Hot Towel Shaves", "Facials", "Beard Grooming", "Waxing"],
+      "services": [
+        "Men's Haircuts",
+        "Hot Towel Shaves",
+        "Facials",
+        "Beard Grooming",
+        "Waxing"
+      ],
       "summary": "Private suite-style barber spa inside Desert Ridge focused on relaxed executive haircuts, beard shaping, hot towels, and skin-refreshing grooming treatments.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/commercial-still-1.jpg"
+      "image": "assets/photos/paradise-valley-desert.jpg",
+      "lat": 33.6873,
+      "lng": -111.9746
     },
     {
       "id": "vs-barbershop-desert-ridge",
@@ -396,11 +654,48 @@
       "hours": "Open 7 days (confirm online)",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Hot Towel Shaves", "Beard Trims", "Kids Cuts"],
+      "services": [
+        "Men's Haircuts",
+        "Hot Towel Shaves",
+        "Beard Trims",
+        "Kids Cuts"
+      ],
       "summary": "Traditional upscale barbershop serving Desert Ridge and Loop 101 commuters with straight-razor shaves, classic men's cuts, and family-friendly service.",
       "website": "https://vbarbershop.com",
       "bookingUrl": "https://vbarbershop.com",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/barber-beard-shave.jpg",
+      "lat": 33.6825,
+      "lng": -111.9938,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          18
+        ],
+        "6": [
+          9,
+          18
+        ]
+      }
     },
     {
       "id": "goat-haircuts-tatum-point",
@@ -417,11 +712,18 @@
       "hours": "Daily hours (check online)",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Beard Trims", "Hot Towel Packages"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Beard Trims",
+        "Hot Towel Packages"
+      ],
       "summary": "Sports-lounge barbershop along the Bell & Tatum corridor just south of Desert Ridge, offering structured grooming tiers, steam towels, and beard detailing.",
       "website": "https://goathaircuts.com",
       "bookingUrl": "https://goathaircuts.com",
-      "image": "assets/commercial-still-28.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.6605,
+      "lng": -111.9913
     },
     {
       "id": "the-regulars-barbershop",
@@ -438,11 +740,18 @@
       "hours": "Check online booking calendar",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Sculpting", "Razor Lineups"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Sculpting",
+        "Razor Lineups"
+      ],
       "summary": "Neighborhood favorite along North Tatum Boulevard linking Desert Ridge and Paradise Valley, known for clean fades, sharp lineups, and loyal repeat clientele.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-skin-fade-beard.jpg"
+      "image": "assets/photos/scottsdale-waterfront.jpg",
+      "lat": 33.6579,
+      "lng": -111.9607
     },
     {
       "id": "arizona-mens-grooming",
@@ -459,11 +768,18 @@
       "hours": "Appointments & select walk-ins",
       "priceRange": "$$–$$$",
       "walkIns": false,
-      "services": ["Men's Haircuts", "Skin Fades", "Hot Towel Shaves", "Beard Detailing"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Hot Towel Shaves",
+        "Beard Detailing"
+      ],
       "summary": "Dedicated men's grooming destination right along the Paradise Valley and Scottsdale border offering precision cuts, fades, beard sculpting, and straight-razor shaves.",
       "website": "https://arizonamensgrooming.com",
       "bookingUrl": "https://arizonamensgrooming.com",
-      "image": "assets/commercial-still-15.jpg"
+      "image": "assets/photos/scottsdale-camelback.jpg",
+      "lat": 33.5312,
+      "lng": -111.9334
     },
     {
       "id": "gs-barber-shop",
@@ -480,11 +796,19 @@
       "hours": "Appointment recommended",
       "priceRange": "$$",
       "walkIns": false,
-      "services": ["Skin Fades", "Tapers", "Men's Haircuts", "Kids Cuts", "Lineups"],
+      "services": [
+        "Skin Fades",
+        "Tapers",
+        "Men's Haircuts",
+        "Kids Cuts",
+        "Lineups"
+      ],
       "summary": "Highly rated Paradise Valley / 85253 neighborhood barbershop praised for punctual appointments, meticulous fades, custom modern & classic cuts, and kid-friendly care.",
       "website": "https://gsbarbershopscottsdale.com",
       "bookingUrl": "https://gsbarbershopscottsdale.com",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/barber-shave-craft.jpg",
+      "lat": 33.5427,
+      "lng": -111.9396
     },
     {
       "id": "signature-barbershop-hilton",
@@ -501,11 +825,18 @@
       "hours": "Check shop schedule online",
       "priceRange": "$$–$$$",
       "walkIns": true,
-      "services": ["Executive Cuts", "Hot Towel Shaves", "Beard Trims", "Scissor Cuts"],
+      "services": [
+        "Executive Cuts",
+        "Hot Towel Shaves",
+        "Beard Trims",
+        "Scissor Cuts"
+      ],
       "summary": "Positioned in Hilton Village right beside Gainey Ranch and Paradise Valley, serving local residents and resort guests with tailored cuts and classic shaves.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/commercial-still-28.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.5379,
+      "lng": -111.9588
     },
     {
       "id": "hammer-and-nails-pv",
@@ -522,11 +853,18 @@
       "hours": "Appointment & membership lounge",
       "priceRange": "$$$",
       "walkIns": false,
-      "services": ["Executive Cuts", "Beard Care", "Hot Towel Shaves", "Hand & Foot Grooming"],
+      "services": [
+        "Executive Cuts",
+        "Beard Care",
+        "Hot Towel Shaves",
+        "Hand & Foot Grooming"
+      ],
       "summary": "Luxury men's grooming lounge serving Paradise Valley and Scottsdale executives with stylized haircuts, aromatic hot towels, beard treatments, and full hand/foot care.",
       "website": "https://hammerandnailsgrooming.com",
       "bookingUrl": "https://hammerandnailsgrooming.com",
-      "image": "assets/commercial-still-1.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.5159,
+      "lng": -111.9563
     },
     {
       "id": "hq-headquarters-barbershop",
@@ -543,11 +881,18 @@
       "hours": "Appointments recommended",
       "priceRange": "$$–$$$",
       "walkIns": false,
-      "services": ["Skin Fades", "Beard Sculpting", "Razor Lineups", "Men's Haircuts"],
+      "services": [
+        "Skin Fades",
+        "Beard Sculpting",
+        "Razor Lineups",
+        "Men's Haircuts"
+      ],
       "summary": "Top-reviewed Scottsdale barbershop along 90th Street known for surgical fade blends, sharp razor detailing, and consistent modern barber craft.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-skin-fade-beard.jpg"
+      "image": "assets/photos/scottsdale-camelback.jpg",
+      "lat": 33.5685,
+      "lng": -111.899
     },
     {
       "id": "professional-barbers-hayden",
@@ -564,11 +909,18 @@
       "hours": "Check online booking hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Skin Fades", "Beard Trims", "Custom Styling"],
+      "services": [
+        "Men's Haircuts",
+        "Skin Fades",
+        "Beard Trims",
+        "Custom Styling"
+      ],
       "summary": "Dependable McCormick Ranch barbershop right on Hayden Road delivering clean fades, tailored scissor cuts, and efficient neighborhood grooming.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.58,
+      "lng": -111.9052
     },
     {
       "id": "angelos-hair-studio-men",
@@ -585,11 +937,18 @@
       "hours": "Appointment recommended",
       "priceRange": "$$–$$$",
       "walkIns": false,
-      "services": ["Executive Cuts", "Scissor Styling", "Beard Grooming", "Color Blending"],
+      "services": [
+        "Executive Cuts",
+        "Scissor Styling",
+        "Beard Grooming",
+        "Color Blending"
+      ],
       "summary": "Specialized men's hair studio serving McCormick Ranch, Gainey Ranch, and Shea medical/business professionals with tailored scissor styling and precision grooming.",
       "website": "https://angeloshairstudio.com",
       "bookingUrl": "https://angeloshairstudio.com",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/barber-beard-shave.jpg",
+      "lat": 33.5752,
+      "lng": -111.9244
     },
     {
       "id": "the-barber-room-south",
@@ -606,11 +965,18 @@
       "hours": "Check booking calendar",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Trims", "Hot Towel Shaves"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Trims",
+        "Hot Towel Shaves"
+      ],
       "summary": "Experienced South Scottsdale barbershop near Hayden and Thomas offering razor fades, traditional cuts, and clean beard detailing.",
       "website": "https://scottsdalebarberroom.com",
       "bookingUrl": "https://scottsdalebarberroom.com",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/scottsdale-old-town.jpg",
+      "lat": 33.4795,
+      "lng": -111.9158
     },
     {
       "id": "twilas-barber-shop",
@@ -627,11 +993,18 @@
       "hours": "Classic weekday & Saturday hours",
       "priceRange": "$–$$",
       "walkIns": true,
-      "services": ["Classic Cuts", "Men's Haircuts", "Senior Cuts", "Beard Trims"],
+      "services": [
+        "Classic Cuts",
+        "Men's Haircuts",
+        "Senior Cuts",
+        "Beard Trims"
+      ],
       "summary": "Long-standing South Scottsdale neighborhood staple valued for friendly local service, honest pricing, and dependable traditional haircuts.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.491,
+      "lng": -111.922
     },
     {
       "id": "continental-barber",
@@ -648,11 +1021,18 @@
       "hours": "Classic daytime shop hours",
       "priceRange": "$–$$",
       "walkIns": true,
-      "services": ["Classic Cuts", "Men's Haircuts", "Straight-Razor Neck Shaves", "Beard Trims"],
+      "services": [
+        "Classic Cuts",
+        "Men's Haircuts",
+        "Straight-Razor Neck Shaves",
+        "Beard Trims"
+      ],
       "summary": "Traditional, no-frills South Scottsdale barbershop known for clean scissor cuts, tapers, and attentive straight-razor finishing.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/commercial-still-1.jpg"
+      "image": "assets/photos/barber-shave-craft.jpg",
+      "lat": 33.4862,
+      "lng": -111.9412
     },
     {
       "id": "bespoke-barber-arcadia",
@@ -669,11 +1049,18 @@
       "hours": "Appointment only",
       "priceRange": "$$$",
       "walkIns": false,
-      "services": ["Executive Cuts", "Hot Towel Shaves", "Beard Sculpting", "Scissor Work"],
+      "services": [
+        "Executive Cuts",
+        "Hot Towel Shaves",
+        "Beard Sculpting",
+        "Scissor Work"
+      ],
       "summary": "Appointment-only luxury Arcadia barbershop just west of South Scottsdale focused on unhurried craftsmanship, tailored head-shape cutting, and hot-towel rituals.",
       "website": "https://bespokebarber.com",
       "bookingUrl": "https://bespokebarber.com",
-      "image": "assets/commercial-still-15.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.4642,
+      "lng": -111.9387
     },
     {
       "id": "dmnd-kutz-arcadia",
@@ -690,11 +1077,18 @@
       "hours": "Check online booking availability",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Razor Lineups", "Beard Sculpting", "Hair Designs"],
+      "services": [
+        "Skin Fades",
+        "Razor Lineups",
+        "Beard Sculpting",
+        "Hair Designs"
+      ],
       "summary": "High-craft Arcadia fade and lineup shop praised across the East Valley for sharp razor detailing, textured fades, and consistent chair quality.",
       "website": "https://dmndkutz.com",
       "bookingUrl": "https://dmndkutz.com",
-      "image": "assets/cut-razor-design-tvs.jpg"
+      "image": "assets/photos/scottsdale-old-town.jpg",
+      "lat": 33.4616,
+      "lng": -111.9081
     },
     {
       "id": "flagship-barber-tempe",
@@ -711,11 +1105,18 @@
       "hours": "Appointments & walk-ins",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Men's Haircuts", "Beard Trims", "Traditional Cuts"],
+      "services": [
+        "Skin Fades",
+        "Men's Haircuts",
+        "Beard Trims",
+        "Traditional Cuts"
+      ],
       "summary": "Laid-back, craft-focused barbershop right across the South Scottsdale / Tempe border near ASU with a loyal following for clean tapers and precision cuts.",
       "website": "https://flagshipbarber.com",
       "bookingUrl": "https://flagshipbarber.com",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.4917,
+      "lng": -111.8973
     },
     {
       "id": "instacutz-palm-valley",
@@ -732,11 +1133,19 @@
       "hours": "Open daily (confirm online)",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Razor Lineups", "Beard Sculpting", "Men's Haircuts", "Kids Cuts"],
+      "services": [
+        "Skin Fades",
+        "Razor Lineups",
+        "Beard Sculpting",
+        "Men's Haircuts",
+        "Kids Cuts"
+      ],
       "summary": "Top-rated Palm Valley / Goodyear lounge barbershop specializing in crisp modern fades, detailed razor lineups, and welcoming gentleman's grooming.",
       "website": "https://instacutzbarberlounge.com",
       "bookingUrl": "https://instacutzbarberlounge.com",
-      "image": "assets/cut-skin-fade-beard.jpg"
+      "image": "assets/photos/paradise-valley-desert.jpg",
+      "lat": 33.4655,
+      "lng": -112.349
     },
     {
       "id": "gents-barber-palm-valley",
@@ -753,11 +1162,19 @@
       "hours": "Check online booking schedule",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Skin Fades", "Tapers", "Beard Grooming", "Men's Haircuts", "Hot Towel Shaves"],
+      "services": [
+        "Skin Fades",
+        "Tapers",
+        "Beard Grooming",
+        "Men's Haircuts",
+        "Hot Towel Shaves"
+      ],
       "summary": "Precision-oriented Palm Valley barbershop recognized across Goodyear and the West Valley for exact tapers, skin fades, and clean beard sculpting.",
       "website": "https://gentsazbarber.com",
       "bookingUrl": "https://gentsazbarber.com",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.477,
+      "lng": -112.3552
     },
     {
       "id": "gentlemen-chambers-palm-valley",
@@ -774,11 +1191,18 @@
       "hours": "Appointment & walk-in service",
       "priceRange": "$$–$$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Hot Towel Shaves", "Beard Sculpting", "Executive Styling"],
+      "services": [
+        "Men's Haircuts",
+        "Hot Towel Shaves",
+        "Beard Sculpting",
+        "Executive Styling"
+      ],
       "summary": "Classic parlor-style barbershop in Palm Valley offering an upscale lounge experience, sharp gentleman's cuts, straight-razor detailing, and beard care.",
       "website": "https://gentlemenchambersbarberparlor.com",
       "bookingUrl": "https://gentlemenchambersbarberparlor.com",
-      "image": "assets/commercial-still-28.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.4722,
+      "lng": -112.3744
     },
     {
       "id": "old-glory-cave-creek",
@@ -795,11 +1219,18 @@
       "hours": "Classic daytime shop hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Classic Cuts", "Straight-Razor Shaves", "Beard & Mustache Trims", "Men's Haircuts"],
+      "services": [
+        "Classic Cuts",
+        "Straight-Razor Shaves",
+        "Beard & Mustache Trims",
+        "Men's Haircuts"
+      ],
       "summary": "Authentic desert-town barbershop right along Cave Creek Road offering traditional men's cuts, hot-lather straight-razor shaves, and mustache/beard detailing.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/cave-creek-az.jpg",
+      "lat": 33.8334,
+      "lng": -111.9415
     },
     {
       "id": "tatum-ranch-barber-shop",
@@ -816,11 +1247,19 @@
       "hours": "Check online for daily hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Tapers", "Beard Trims", "Kids Cuts", "Senior Cuts"],
+      "services": [
+        "Men's Haircuts",
+        "Tapers",
+        "Beard Trims",
+        "Kids Cuts",
+        "Senior Cuts"
+      ],
       "summary": "Community barbershop right on the border of Tatum Ranch and North Scottsdale delivering dependable classic cuts, tapers, and family grooming.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-real-5.jpg"
+      "image": "assets/photos/barber-shave-craft.jpg",
+      "lat": 33.8449,
+      "lng": -111.9477
     },
     {
       "id": "sport-clips-cave-creek",
@@ -837,11 +1276,47 @@
       "hours": "Open 7 days (online check-in)",
       "priceRange": "$–$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Kids Cuts", "Hot Towel & Massaging Shampoo"],
+      "services": [
+        "Men's Haircuts",
+        "Kids Cuts",
+        "Hot Towel & Massaging Shampoo"
+      ],
       "summary": "Convenient walk-in and online check-in men's haircut shop serving Cave Creek, Carefree, and Tatum Ranch with sports-screen lounges and massaging shampoo packages.",
       "website": "https://sportclips.com",
       "bookingUrl": "https://sportclips.com",
-      "image": "assets/cut-razor-design-tvs.jpg"
+      "image": "assets/photos/barbershop-interior-modern.jpg",
+      "lat": 33.8401,
+      "lng": -111.9669,
+      "schedule": {
+        "0": [
+          10,
+          17
+        ],
+        "1": [
+          9,
+          19
+        ],
+        "2": [
+          9,
+          19
+        ],
+        "3": [
+          9,
+          19
+        ],
+        "4": [
+          9,
+          19
+        ],
+        "5": [
+          9,
+          18
+        ],
+        "6": [
+          9,
+          18
+        ]
+      }
     },
     {
       "id": "barber-of-fountain-hills",
@@ -858,11 +1333,18 @@
       "hours": "Check online booking hours",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Beard Trims", "Hot Towel Shaves", "Tapers"],
+      "services": [
+        "Men's Haircuts",
+        "Beard Trims",
+        "Hot Towel Shaves",
+        "Tapers"
+      ],
       "summary": "Reliable Fountain Hills neighborhood go-to just over Shea Pass from Scottsdale, specializing in clean men's cuts, beard trims, and classic hot-towel shaves.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/commercial-still-1.jpg"
+      "image": "assets/photos/fountain-hills-fountain.jpg",
+      "lat": 33.6042,
+      "lng": -111.7082
     },
     {
       "id": "fontana-hair-fountain-hills",
@@ -879,11 +1361,18 @@
       "hours": "Weekday & Saturday service",
       "priceRange": "$$",
       "walkIns": true,
-      "services": ["Men's Haircuts", "Classic Styling", "Beard Trims", "Senior Cuts"],
+      "services": [
+        "Men's Haircuts",
+        "Classic Styling",
+        "Beard Trims",
+        "Senior Cuts"
+      ],
       "summary": "Long-standing Fountain Hills local shop known for personalized men's cuts, unhurried scissor work, and an inviting old-school neighborhood atmosphere.",
       "website": "https://fontanahair.com",
       "bookingUrl": "https://fontanahair.com",
-      "image": "assets/shop-floor-scottsdale.jpg"
+      "image": "assets/photos/fountain-hills-az.jpg",
+      "lat": 33.6157,
+      "lng": -111.7144
     },
     {
       "id": "fountain-hills-barber-shop",
@@ -900,11 +1389,18 @@
       "hours": "Classic daytime shop hours",
       "priceRange": "$–$$",
       "walkIns": true,
-      "services": ["Classic Cuts", "Men's Haircuts", "Beard Trims", "Lineups"],
+      "services": [
+        "Classic Cuts",
+        "Men's Haircuts",
+        "Beard Trims",
+        "Lineups"
+      ],
       "summary": "Traditional neighborhood barbershop steps from Fountain Park providing straightforward, consistent haircuts and classic grooming.",
       "website": "",
       "bookingUrl": "",
-      "image": "assets/cut-real-4.jpg"
+      "image": "assets/photos/barber-tools-clippers.jpg",
+      "lat": 33.6109,
+      "lng": -111.7336
     }
   ]
 }

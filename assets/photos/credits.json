@@ -1,0 +1,89 @@
+[
+  {
+    "key": "scottsdale-old-town",
+    "file": "assets/photos/scottsdale-old-town.jpg",
+    "title": "File:Scottsdale-Old Town Scottsdale-2.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Marine 69-71",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scottsdale-Old_Town_Scottsdale-2.JPG"
+  },
+  {
+    "key": "barber-straight-razor",
+    "file": "assets/photos/barber-shave-craft.jpg",
+    "title": "File:Set of seven cutthroat razors, London, England, 1801-1900 Wellcome L0058118.jpg",
+    "license": "CC BY 4.0",
+    "artist": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Set_of_seven_cutthroat_razors,_London,_England,_1801-1900_Wellcome_L0058118.jpg"
+  },
+  {
+    "file": "paradise-valley-desert.jpg",
+    "title": "File:2010 Sonoran Desert 03.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nicholas Hartmann",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Sonoran_Desert_03.jpg"
+  },
+  {
+    "key": "scottsdale-camelback",
+    "file": "assets/photos/scottsdale-camelback.jpg",
+    "title": "File:Camelback Mountain 2.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Dru Bloomfield from Scottsdale, Arizona, USA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camelback_Mountain_2.jpg"
+  },
+  {
+    "key": "scottsdale-waterfront",
+    "file": "assets/photos/scottsdale-waterfront.jpg",
+    "title": "File:Scottsdale cityscape 2.jpg",
+    "license": "Public domain",
+    "artist": "No machine-readable author provided. Dominic assumed (based on copyright claims).",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scottsdale_cityscape_2.jpg"
+  },
+  {
+    "key": "cave-creek-az",
+    "file": "assets/photos/cave-creek-az.jpg",
+    "title": "File:Cave Creek Canyon.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "BAlvarius",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cave_Creek_Canyon.JPG"
+  },
+  {
+    "key": "fountain-hills-az",
+    "file": "assets/photos/fountain-hills-az.jpg",
+    "title": "File:Horse Fountain Hills AZ USA 380976.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wars",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horse_Fountain_Hills_AZ_USA_380976.jpg"
+  },
+  {
+    "key": "barbershop-interior-modern",
+    "file": "assets/photos/barbershop-interior-modern.jpg",
+    "title": "Dom's Barber Shop",
+    "license": "BY 2.0",
+    "artist": "CLender",
+    "sourceUrl": "https://www.flickr.com/photos/43547797@N00/3646053016"
+  },
+  {
+    "key": "barber-beard-shave",
+    "file": "assets/photos/barber-beard-shave.jpg",
+    "title": "Cordless electric razor / shaver (Foil head razor)",
+    "license": "BY 2.0",
+    "artist": "photosteve101",
+    "sourceUrl": "https://www.flickr.com/photos/42931449@N07/5506706668"
+  },
+  {
+    "key": "barber-tools-clippers",
+    "file": "assets/photos/barber-tools-clippers.jpg",
+    "title": "Tools of the Trade",
+    "license": "PDM 1.0",
+    "artist": "comedy_nose",
+    "sourceUrl": "https://www.flickr.com/photos/23408922@N07/4058072511"
+  },
+  {
+    "key": "fountain-hills-fountain",
+    "file": "assets/photos/fountain-hills-fountain.jpg",
+    "title": "Fountain Hills, Arizona",
+    "license": "BY-SA 3.0",
+    "artist": "Bernard Gagnon",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=5938437"
+  }
+]

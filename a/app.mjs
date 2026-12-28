@@ -1,4 +1,4 @@
-// a/app.mjs — Barbershop in Scottsdale ProtectJS v3.1 Directory, Interactive Tools & Shop Listing Intake
+// a/app.mjs — Barbershop in Scottsdale ProtectJS v3.1 Live Directory, Open-Meteo Weather, Leaflet Map & Tools
 import { createSignal } from './protect.signals.esm.js';
 import { defineContract, createBoundary, email as emailRule } from './protect.boundary.esm.js';
 
@@ -8,14 +8,25 @@ const DEFAULT_AREA = document.documentElement.dataset.defaultArea || 'All';
 const areaSig = createSignal(DEFAULT_AREA, 'string');
 const serviceSig = createSignal('All', 'string');
 const walkInSig = createSignal(false, 'boolean');
+const openNowSig = createSignal(false, 'boolean');
 const querySig = createSignal('', 'string');
 const categorySig = createSignal('All', 'string');
 
 let allShops = [];
 let allArticles = [];
+let liveMapInstance = null;
+let liveMarkersLayer = null;
 
 function esc(s) {
   return String(s || '').replace(/[&<>'"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+}
+
+function normalizeName(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(the|barbershop|barber|shop|scottsdale|az|llc)\b/g, '')
+    .trim();
 }
 
 function resolveImg(path) {
@@ -25,16 +36,199 @@ function resolveImg(path) {
 }
 
 function mapsUrl(shop) {
+  if (shop.liveMapsUrl) return shop.liveMapsUrl;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name} ${shop.address}`)}`;
+}
+
+/* ============================================================================
+   REAL-TIME ARIZONA (America/Phoenix) OPEN-NOW ENGINE
+   ============================================================================ */
+function getPhoenixNow() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Phoenix',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(now);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const dayIdx = dayMap[map.weekday] ?? now.getDay();
+  const hour = Number(map.hour) % 24;
+  const minute = Number(map.minute) || 0;
+  const clockLabel = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Phoenix',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(now);
+  return { dayIdx, decimalHour: hour + minute / 60, clockLabel };
+}
+
+function evaluateShopOpenStatus(shop, az) {
+  if (typeof shop.liveOpenNow === 'boolean') {
+    return shop.liveOpenNow
+      ? { state: 'open', label: 'Open Now (Live)', cls: 'status-open-now' }
+      : { state: 'closed', label: 'Closed Now', cls: 'status-closed-now' };
+  }
+  const sched = shop.schedule && shop.schedule[String(az.dayIdx)];
+  if (!sched) {
+    // Standard AZ daytime barbershop heuristic if no explicit hours block
+    if (az.dayIdx >= 2 && az.dayIdx <= 6 && az.decimalHour >= 9 && az.decimalHour < 17) {
+      return { state: 'likely', label: 'Typical AZ Hours', cls: 'status-open-now' };
+    }
+    return { state: 'verify', label: 'Verify Chair Hours', cls: 'status-closed-now' };
+  }
+  const [openH, closeH] = sched;
+  if (az.decimalHour >= openH && az.decimalHour < closeH) {
+    if (closeH - az.decimalHour <= 1) {
+      return { state: 'soon', label: `Closes at ${closeH > 12 ? closeH - 12 : closeH} PM`, cls: 'status-closes-soon' };
+    }
+    return { state: 'open', label: 'Open Now · AZ', cls: 'status-open-now' };
+  }
+  return { state: 'closed', label: 'Closed Now', cls: 'status-closed-now' };
+}
+
+/* ============================================================================
+   LIVE FEATURE 1: OPEN-METEO SCOTTSDALE WEATHER & DESERT GROOMING ADVISORY
+   ============================================================================ */
+async function initLiveDesertWeather() {
+  const bar = document.getElementById('bis-live-weather-text');
+  const tipEl = document.getElementById('bis-live-grooming-tip');
+  if (!bar) return;
+
+  const az = getPhoenixNow();
+  bar.innerHTML = `<span class="live-pulse-dot"></span><strong>Scottsdale Live (${esc(az.clockLabel)} MST)</strong> &middot; Fetching Sonoran conditions...`;
+
+  try {
+    const res = await fetch(
+      'https://api.open-meteo.com/v1/forecast?latitude=33.4942&longitude=-111.9261&current=temperature_2m,relative_humidity_2m,uv_index&temperature_unit=fahrenheit&timezone=America%2FPhoenix'
+    );
+    if (!res.ok) throw new Error('weather http');
+    const data = await res.json();
+    const cur = data.current || {};
+    const temp = Math.round(cur.temperature_2m ?? 76);
+    const hum = Math.round(cur.relative_humidity_2m ?? 20);
+    const uv = Number(cur.uv_index ?? 3).toFixed(1);
+
+    let tip = 'Balanced desert weather — ideal day for a clean taper & steamed hot-towel finish.';
+    if (temp >= 98) {
+      tip = 'High heat advisory: swap heavy grease pomades for breathable matte clay & book a crisp high skin fade.';
+    } else if (hum <= 22) {
+      tip = `Ultra-dry desert air (${hum}% RH): apply 3–5 drops of jojoba beard oil & moisturizing conditioner after your cut.`;
+    } else if (Number(uv) >= 6) {
+      tip = `High UV (${uv}): protect fresh skin fades and short buzzes with lightweight matte SPF 30+ mist.`;
+    }
+
+    bar.innerHTML = `<span class="live-pulse-dot"></span><strong>Scottsdale Live (${esc(az.clockLabel)} MST):</strong> ${temp}&deg;F &middot; ${hum}% Humidity &middot; UV ${uv}`;
+    if (tipEl) tipEl.textContent = tip;
+  } catch {
+    bar.innerHTML = `<span class="live-pulse-dot"></span><strong>Scottsdale Local Time:</strong> ${esc(az.clockLabel)} MST (Arizona — No DST)`;
+    if (tipEl) tipEl.textContent = 'Desert tip: rinse with cool water & hydrate beards with jojoba oil in dry Sonoran air.';
+  }
+}
+
+/* ============================================================================
+   LIVE FEATURE 2: OPTIONAL GOOGLE PLACES / YELP EDGE ENRICHMENT (/api/directory-live)
+   ============================================================================ */
+async function enrichFromLiveApi() {
+  try {
+    const res = await fetch(`${BASE === '.' ? '' : ''}/api/directory-live`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.liveEnriched || !data.shops) return;
+
+    let count = 0;
+    allShops = allShops.map((shop) => {
+      const match = data.shops[normalizeName(shop.name)];
+      if (!match) return shop;
+      count += 1;
+      return {
+        ...shop,
+        liveSource: match.source,
+        liveRating: match.rating || shop.liveRating,
+        liveReviewCount: match.reviewCount || shop.liveReviewCount,
+        liveOpenNow: typeof match.openNow === 'boolean' ? match.openNow : shop.liveOpenNow,
+        liveMapsUrl: match.mapsUrl || shop.liveMapsUrl,
+        lat: match.lat || shop.lat,
+        lng: match.lng || shop.lng,
+        image: !shop.featured && match.photoUrl ? match.photoUrl : shop.image,
+      };
+    });
+
+    const badge = document.getElementById('bis-api-status-badge');
+    if (badge && count > 0) {
+      badge.textContent = `● Live ${data.provider === 'google-places-new' ? 'Google Places' : 'Yelp'} Sync Active (${count} shops)`;
+    }
+    renderDirectory();
+  } catch {
+    // Graceful no-op when running statically without edge function
+  }
+}
+
+/* ============================================================================
+   LIVE FEATURE 3: INTERACTIVE 43-SHOP SCOTTSDALE MAP (LEAFLET + OPENSTREETMAP)
+   ============================================================================ */
+function updateLiveMap(filteredShops) {
+  const mapEl = document.getElementById('bis-live-map');
+  if (!mapEl || typeof window.L === 'undefined') return;
+
+  if (!liveMapInstance) {
+    liveMapInstance = window.L.map(mapEl, { scrollWheelZoom: false }).setView([33.59, -111.94], 10);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(liveMapInstance);
+    liveMarkersLayer = window.L.layerGroup().addTo(liveMapInstance);
+  }
+
+  liveMarkersLayer.clearLayers();
+  const bounds = [];
+  const az = getPhoenixNow();
+
+  for (const s of filteredShops) {
+    if (typeof s.lat !== 'number' || typeof s.lng !== 'number') continue;
+    const status = evaluateShopOpenStatus(s, az);
+    const marker = window.L.circleMarker([s.lat, s.lng], {
+      radius: s.featured ? 10 : 7,
+      fillColor: s.featured ? '#B84A27' : '#14171D',
+      color: s.featured ? '#FFFFFF' : '#F2A88B',
+      weight: s.featured ? 3 : 2,
+      opacity: 1,
+      fillOpacity: 0.92,
+    });
+    marker.bindPopup(`
+      <div style="font-family:Inter,sans-serif;min-width:200px;">
+        <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#B84A27;">${esc(s.areaName)}</div>
+        <strong style="font-size:14px;color:#14171D;">${esc(s.name)}</strong>
+        <div style="font-size:12px;color:#4B5563;margin:3px 0;">${esc(s.address)}</div>
+        <div style="font-size:11px;font-weight:700;color:${status.state === 'open' || status.state === 'likely' ? '#166534' : '#6B7280'};margin-bottom:6px;">${esc(status.label)} &middot; ${esc(s.priceRange || '$$')}</div>
+        <div style="display:flex;gap:6px;">
+          ${s.bookingUrl ? `<a href="${esc(s.bookingUrl)}" target="_blank" rel="noopener noreferrer" style="background:#B84A27;color:#FFF;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Book / Site</a>` : ''}
+          <a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" style="background:#14171D;color:#FFF;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:700;">Directions</a>
+        </div>
+      </div>
+    `);
+    marker.addTo(liveMarkersLayer);
+    bounds.push([s.lat, s.lng]);
+  }
+
+  if (bounds.length > 1) {
+    liveMapInstance.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+  } else if (bounds.length === 1) {
+    liveMapInstance.setView(bounds[0], 13);
+  }
 }
 
 function renderDirectory() {
   const grid = document.getElementById('bis-shops-grid');
   if (!grid) return;
 
+  const az = getPhoenixNow();
   const area = areaSig.get();
   const svc = serviceSig.get();
   const walkInOnly = walkInSig.get();
+  const openNowOnly = openNowSig.get();
   const q = querySig.get().trim().toLowerCase();
   const maxItems = Number(grid.dataset.limit || 0);
 
@@ -42,14 +236,18 @@ function renderDirectory() {
     const areaOk = area === 'All' || s.areaSlug === area || (s.areaName || '').toLowerCase() === area.toLowerCase();
     const svcOk = svc === 'All' || (s.services || []).some((x) => x.toLowerCase().includes(svc.toLowerCase()));
     const walkOk = !walkInOnly || s.walkIns === true;
+    const status = evaluateShopOpenStatus(s, az);
+    const openOk = !openNowOnly || status.state === 'open' || status.state === 'soon' || status.state === 'likely';
     const qOk =
       !q ||
       [s.name, s.neighborhood, s.areaName, s.city, s.address, s.summary, ...(s.services || [])]
         .join(' ')
         .toLowerCase()
         .includes(q);
-    return areaOk && svcOk && walkOk && qOk;
+    return areaOk && svcOk && walkOk && openOk && qOk;
   });
+
+  updateLiveMap(filtered);
 
   const countEl = document.getElementById('bis-results-count');
   if (countEl) {
@@ -60,8 +258,8 @@ function renderDirectory() {
   if (!list.length) {
     grid.innerHTML = `
       <div class="card" style="grid-column:1/-1;text-align:center;padding:2.5rem;">
-        <h3 class="h3">No barbershops match that exact filter yet</h3>
-        <p style="color:var(--muted);margin-bottom:1.25rem;">Try resetting your search filters, or add a local shop to the Scottsdale &amp; Valley directory for free.</p>
+        <h3 class="h3">No barbershops match that exact filter right now</h3>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Try clearing "Open Now" or resetting your search filters, or add a local shop to the Scottsdale &amp; Valley directory for free.</p>
         <a href="${BASE}/list-your-shop/" class="btn btn-copper">+ Submit a Barbershop</a>
       </div>`;
     return;
@@ -69,22 +267,27 @@ function renderDirectory() {
 
   grid.innerHTML = list
     .map((s) => {
+      const status = evaluateShopOpenStatus(s, az);
       const claimHref = `${BASE}/list-your-shop/?shop=${encodeURIComponent(s.name)}&area=${encodeURIComponent(s.areaName)}`;
       const primaryBtn = s.bookingUrl
         ? `<a href="${esc(s.bookingUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${s.featured ? 'btn-copper' : 'btn-slate'}" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">${esc(s.ctaLabel || 'Visit Website')} &rarr;</a>`
         : `<a href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer" class="btn btn-slate" style="flex:1;padding:0.6rem 0.9rem;font-size:0.78rem;">Directions &amp; Reviews &rarr;</a>`;
+      const ratingBadge = s.liveRating
+        ? `<span class="badge badge-sage" style="background:#FFFBEB;color:#92400E;border-color:rgba(217,119,6,0.35);">★ ${esc(s.liveRating)} (${esc(s.liveReviewCount || 0)})</span>`
+        : '';
 
       return `
         <article class="card ${s.featured ? 'card-featured' : ''}" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
           <div style="position:relative;aspect-ratio:16/9;background:#14171D;overflow:hidden;border-bottom:1px solid var(--border);">
-            <img src="${esc(resolveImg(s.image))}" alt="${esc(s.name)} — ${esc(s.areaName)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;" />
+            <img src="${esc(resolveImg(s.image))}" alt="${esc(s.name)} — ${esc(s.areaName)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;" />
             <span class="badge ${s.featured ? '' : 'badge-slate'}" style="position:absolute;top:0.7rem;left:0.7rem;background:${s.featured ? '#B84A27' : 'rgba(255,255,255,0.95)'};color:${s.featured ? '#FFF' : '#14171D'};border:none;">${esc(s.badge)}</span>
+            <span class="status-open-pill ${status.cls}" style="position:absolute;top:0.7rem;right:0.7rem;">&bull; ${esc(status.label)}</span>
             ${s.walkIns ? `<span class="badge badge-sage" style="position:absolute;bottom:0.7rem;right:0.7rem;background:rgba(233,245,238,0.95);">Walk-Ins Welcome</span>` : ''}
           </div>
           <div style="padding:1.3rem;display:flex;flex-direction:column;flex:1;gap:0.55rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);">
               <span>${esc(s.areaName)}</span>
-              <span style="color:var(--muted);">${esc(s.priceRange || '$$')}</span>
+              <span style="display:inline-flex;align-items:center;gap:0.4rem;">${ratingBadge}<span style="color:var(--muted);">${esc(s.priceRange || '$$')}</span></span>
             </div>
             <h3 class="h3" style="margin:0;">${esc(s.name)}</h3>
             <p style="margin:0;font-size:0.84rem;color:var(--ink);"><strong>Address:</strong> ${esc(s.address)}</p>
@@ -100,7 +303,7 @@ function renderDirectory() {
             ${
               !s.featured
                 ? `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--muted);">Own this shop? <a href="${claimHref}" style="color:var(--copper);font-weight:700;">Claim or update listing</a></div>`
-                : `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--sage);font-weight:700;">✓ Verified Active Partner · ${esc(s.phone)}</div>`
+                : `<div style="margin-top:0.35rem;font-size:0.75rem;color:var(--sage);font-weight:700;">✓ Verified Active Partner &middot; ${esc(s.phone)}</div>`
             }
           </div>
         </article>
@@ -186,7 +389,7 @@ function initAzLicenseCalculator() {
     const tuition = Math.max(0, Number(tuitionInput.value) || 14500);
     const totalWeeks = Math.ceil(1200 / hrsPerWeek);
     const totalMonths = (totalWeeks / 4.33).toFixed(1);
-    const boardFees = 100 + 77 + 40; // PCS Written ($100) + Practical ($77) + AZ Initial License ($40)
+    const boardFees = 100 + 77 + 40;
     const grandTotal = tuition + boardFees;
 
     document.getElementById('calc-hrs-label').textContent = `${hrsPerWeek} hrs / week`;
@@ -304,7 +507,6 @@ function initListingForm() {
   const form = document.getElementById('shop-listing-form');
   if (!form) return;
 
-  // Pre-fill if arrived via "Claim or update listing" link
   const params = new URLSearchParams(window.location.search);
   if (params.get('shop') && document.getElementById('ls-shop')) {
     document.getElementById('ls-shop').value = params.get('shop');
@@ -386,6 +588,8 @@ function initListingForm() {
 }
 
 async function boot() {
+  initLiveDesertWeather();
+
   try {
     const [sRes, gRes] = await Promise.all([
       fetch(`${BASE}/data/shops.json`),
@@ -400,6 +604,7 @@ async function boot() {
   areaSig.subscribe(renderDirectory);
   serviceSig.subscribe(renderDirectory);
   walkInSig.subscribe(renderDirectory);
+  openNowSig.subscribe(renderDirectory);
   querySig.subscribe(renderDirectory);
   categorySig.subscribe(renderGuides);
 
@@ -409,12 +614,16 @@ async function boot() {
   initChairIncomeCalculator();
   initGuardChart();
   initListingForm();
+  enrichFromLiveApi();
 
   document.getElementById('bis-search-input')?.addEventListener('input', (e) => {
     querySig.set(e.target.value || '');
   });
   document.getElementById('bis-walkin-toggle')?.addEventListener('change', (e) => {
     walkInSig.set(Boolean(e.target.checked));
+  });
+  document.getElementById('bis-opennow-toggle')?.addEventListener('change', (e) => {
+    openNowSig.set(Boolean(e.target.checked));
   });
 
   document.querySelectorAll('[data-area-filter]').forEach((btn) => {

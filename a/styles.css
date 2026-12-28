@@ -91,6 +91,57 @@ img { max-width: 100%; display: block; }
   background: var(--slate); color: #FFF; border-color: var(--slate);
 }
 
+/* LIVE SCOTTSDALE WEATHER & DESERT GROOMING ADVISORY BAR (OPEN-METEO ZERO-KEY API) */
+.live-desert-bar {
+  background: linear-gradient(90deg, #14171D 0%, #1F2633 100%);
+  color: #E8ECEF;
+  border-bottom: 2px solid var(--copper);
+  font-size: 0.78rem;
+}
+.live-desert-inner {
+  max-width: var(--max); margin: 0 auto; padding: 0.45rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.live-pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #34D399; box-shadow: 0 0 8px #34D399; margin-right: 0.4rem;
+}
+.live-map-shell {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem;
+  box-shadow: 0 8px 26px rgba(20,23,29,0.06);
+}
+.live-map-header {
+  padding: 0.8rem 1.15rem; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+  font-size: 0.8rem; font-weight: 700; color: var(--slate);
+}
+#bis-live-map {
+  width: 100%; height: 390px; background: #E9E5DC; z-index: 1;
+}
+.status-open-pill {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.7rem; font-weight: 800; padding: 0.22rem 0.55rem; border-radius: 999px;
+}
+.status-open-now { background: #E6F6EC; color: #166534; border: 1px solid rgba(22,101,52,0.28); }
+.status-closes-soon { background: #FEF3C7; color: #92400E; border: 1px solid rgba(146,64,14,0.28); }
+.status-closed-now { background: #F3F4F6; color: #4B5563; border: 1px solid #D1D5DB; }
+.photo-gallery-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.5rem;
+}
+@media (max-width: 860px) { .photo-gallery-strip { grid-template-columns: repeat(2, 1fr); } }
+.photo-tile {
+  position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+  aspect-ratio: 16/10; background: #14171D;
+}
+.photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.photo-tile:hover img { transform: scale(1.04); }
+.photo-tile-cap {
+  position: absolute; inset: auto 0 0 0; padding: 0.45rem 0.65rem;
+  background: linear-gradient(0deg, rgba(15,18,24,0.86) 0%, transparent 100%);
+  color: #FFF; font-size: 0.72rem; font-weight: 700;
+}
+
 /* SECTIONS & TYPOGRAPHY */
 .sec { padding: clamp(3rem, 5.5vw, 4.75rem) 0; border-bottom: 1px solid var(--border); }
 .sec-alt { background: var(--surface-alt); }
