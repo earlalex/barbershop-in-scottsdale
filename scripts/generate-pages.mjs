@@ -13,6 +13,8 @@ const SITE_URL = 'https://barbershopinscottsdale.com';
 const { shops } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'shops.json'), 'utf8'));
 const { areas } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'neighborhoods.json'), 'utf8'));
 const { articles } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'guides.json'), 'utf8'));
+const { events } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'events.json'), 'utf8'));
+const { schools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'schools.json'), 'utf8'));
 
 const esc = (s) => String(s || '').replace(/[&<>'"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
 
@@ -31,9 +33,9 @@ function shell({ base = '.', route = '/', activeNav = '', activeArea = '', defau
   const navLinks = [
     ['directory', `${base}/directory/`, 'Directory'],
     ['areas', `${base}/areas/`, '10 Areas'],
-    ['barbering', `${base}/barbering/`, 'Barbering'],
+    ['events', `${base}/events/`, 'Valley Events'],
+    ['schools', `${base}/schools/`, 'Schools'],
     ['become', `${base}/become-a-barber-arizona/`, 'Become a Barber'],
-    ['business', `${base}/open-a-barbershop-arizona/`, 'Open a Shop'],
     ['styles', `${base}/haircut-styles-and-fade-guide/`, 'Fade Guide'],
     ['guides', `${base}/guides/`, 'Guides'],
   ];
@@ -123,6 +125,8 @@ ${bodyHtml}
           <h4>Barbering &amp; Career Hub</h4>
           <ul>
             <li><a href="${base}/barbering/">The Craft &amp; Culture of Barbering</a></li>
+            <li><a href="${base}/schools/">Valley Barber &amp; Cosmetology Schools (${schools.length})</a></li>
+            <li><a href="${base}/events/">Scottsdale &amp; Valley Barber Events (${events.length})</a></li>
             <li><a href="${base}/become-a-barber-arizona/">How to Become a Barber in AZ (1,200 Hrs)</a></li>
             <li><a href="${base}/open-a-barbershop-arizona/">Open &amp; Run a Barbershop in AZ</a></li>
             <li><a href="${base}/haircut-styles-and-fade-guide/">Clipper Guard &amp; Fade Style Guide</a></li>
@@ -211,9 +215,9 @@ writePage('/', shell({
         </div>
         <div class="stat-strip">
           <div class="stat-box"><div class="stat-val">${shops.length}</div><div class="stat-lbl">Verified Local Shops</div></div>
+          <div class="stat-box"><div class="stat-val">${schools.length}</div><div class="stat-lbl">Valley Barber &amp; Beauty Schools</div></div>
+          <div class="stat-box"><div class="stat-val">${events.length}</div><div class="stat-lbl">Active Valley Events &amp; Battles</div></div>
           <div class="stat-box"><div class="stat-val">10</div><div class="stat-lbl">Scottsdale &amp; Valley Areas</div></div>
-          <div class="stat-box"><div class="stat-val">1,200 Hrs</div><div class="stat-lbl">AZ Barber License Guide</div></div>
-          <div class="stat-box"><div class="stat-val">Free</div><div class="stat-lbl">Shop Owner Directory Listing</div></div>
         </div>
       </div>
     </section>
@@ -288,16 +292,58 @@ writePage('/', shell({
       </div>
     </section>
 
+    <section class="sec sec-alt" id="valley-events-spotlight">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <span class="kicker">Active Across Scottsdale &amp; The Phoenix Valley</span>
+            <h2 class="h2" style="margin:0;">Active Barbershop Events, Fade Battles &amp; Masterclasses</h2>
+          </div>
+          <a href="./events/" class="btn btn-copper">View All ${events.length} Valley Events &rarr;</a>
+        </div>
+        <div class="grid-3">
+          ${events.filter((ev) => ev.featured).slice(0, 3).map((ev) => `
+            <article class="card ${ev.id === 'fabulous-comedy-experience-scottsdale' ? 'card-featured' : ''}" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+              <div style="position:relative;aspect-ratio:16/9;background:#14171D;overflow:hidden;border-bottom:1px solid var(--border);">
+                <img src="./${ev.image}" alt="${esc(ev.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                <span class="badge" style="position:absolute;top:0.7rem;left:0.7rem;background:#B84A27;color:#FFF;border:none;">${esc(ev.status)}</span>
+              </div>
+              <div style="padding:1.3rem;display:flex;flex-direction:column;flex:1;gap:0.45rem;">
+                <div style="font-size:0.73rem;font-weight:800;text-transform:uppercase;color:var(--copper);">${esc(ev.city)} &middot; ${esc(ev.category)}</div>
+                <h3 class="h3" style="margin:0;">${esc(ev.title)}</h3>
+                <p style="margin:0;font-size:0.82rem;color:var(--ink);"><strong>When:</strong> ${esc(ev.cadence)}</p>
+                <p style="margin:0.15rem 0 0;font-size:0.86rem;color:var(--muted);flex:1;">${esc(ev.description)}</p>
+                <div style="margin-top:0.65rem;">
+                  <a href="${esc(ev.url)}" ${ev.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${ev.id === 'fabulous-comedy-experience-scottsdale' ? 'btn-copper' : 'btn-slate'}" style="width:100%;padding:0.58rem;font-size:0.76rem;">${esc(ev.ctaLabel)} &rarr;</a>
+                </div>
+              </div>
+            </article>`).join('\n          ')}
+        </div>
+      </div>
+    </section>
+
     <section class="sec sec-dark">
       <div class="wrap">
-        <span class="kicker">Barbering Education &amp; Career Academy</span>
-        <h2 class="h2">Everything About Barbering in Arizona &mdash; From Client Chair to Master License</h2>
-        <p class="lead">Whether you want to know what guard number to ask for, earn your 1,200-hour Arizona barber license, or model booth-rental income before opening your own Scottsdale shop.</p>
+        <span class="kicker">Barbering Education, Schools &amp; Career Academy</span>
+        <h2 class="h2">Everything About Barbering &amp; Styling in the Scottsdale &amp; Phoenix Valley</h2>
+        <p class="lead">Compare all ${schools.length} Board-registered Valley barber, hairstylist &amp; cosmetology schools, track active local battles and workshops, or model booth-rental income before opening your shop.</p>
         <div class="grid-3">
+          <a href="./schools/" class="card" style="text-decoration:none;border-color:var(--copper);">
+            <span class="badge">Directory · ${schools.length} Local Campuses</span>
+            <h3 class="h3" style="margin-top:0.65rem;">Scottsdale &amp; Valley Barber, Stylist &amp; Cosmetology Schools</h3>
+            <p style="font-size:0.88rem;">Searchable directory of ${schools.length} bcb.az.gov-registered barber colleges, cosmetology schools, hairstyling academies, EVIT, West-MEC &amp; GateWay CC campuses across our covered Valley areas.</p>
+            <strong style="color:#F2A88B;font-size:0.82rem;">Browse All ${schools.length} Valley Schools &rarr;</strong>
+          </a>
+          <a href="./events/" class="card" style="text-decoration:none;border-color:var(--copper);">
+            <span class="badge">Active Valley Calendar</span>
+            <h3 class="h3" style="margin-top:0.65rem;">Phoenix &amp; Scottsdale Barber Battles, Expos &amp; Workshops</h3>
+            <p style="font-size:0.88rem;">Track weekly Scottsdale open-mic nights, Downtown Tempe Barber Battle, Phoenix fade showdowns at Walter Studios, Hairbrained Live Scottsdale, and PBA Executive Summit.</p>
+            <strong style="color:#F2A88B;font-size:0.82rem;">Explore Active Valley Events &rarr;</strong>
+          </a>
           <a href="./become-a-barber-arizona/" class="card" style="text-decoration:none;">
             <span class="badge">AZ Licensing Roadmap</span>
             <h3 class="h3" style="margin-top:0.65rem;">How to Become a Licensed Barber in Arizona</h3>
-            <p style="font-size:0.88rem;">1,200-hour training rules, bcb.az.gov fees ($177 PCS exams + $40 license), apprenticeships, reciprocity, 9 Phoenix/Scottsdale barber schools &amp; interactive timeline calculator.</p>
+            <p style="font-size:0.88rem;">1,200-hour training rules, bcb.az.gov fees ($177 PCS exams + $40 license), apprenticeships, reciprocity &amp; interactive timeline calculator.</p>
             <strong style="color:#F2A88B;font-size:0.82rem;">Open Licensing Guide &rarr;</strong>
           </a>
           <a href="./open-a-barbershop-arizona/" class="card" style="text-decoration:none;">
@@ -1130,6 +1176,121 @@ for (const g of standaloneGuides) {
     `
   }));
 }
+
+// ----------------------------------------------------------------------------
+// 13. SCOTTSDALE & VALLEY BARBER EVENTS, BATTLES & WORKSHOPS (/events/)
+// ----------------------------------------------------------------------------
+const eventsSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Active Barbershop Events, Fade Battles & Grooming Expos in Scottsdale & Phoenix Valley',
+  url: `${SITE_URL}/events/`,
+  description: `Active weekly events, annual barber battles, leadership summits, and look-and-learn workshops across Scottsdale, Tempe, Phoenix, Mesa & Greater Valley.`,
+}, null, 2);
+
+writePage('/events/', shell({
+  base: '..',
+  route: '/events/',
+  activeNav: 'events',
+  title: `Scottsdale & Phoenix Valley Barber Events, Battles & Workshops (${events.length} Active) | Barbershop in Scottsdale`,
+  description: `Discover ${events.length} active and annual barbershop events across Scottsdale, Tempe, Phoenix, and the East/West Valley — including Friday Open Mic Comedy in Grayhawk, Downtown Tempe Barber Battle, Phoenix indie fade showdowns, Hairbrained Live, and PBA Executive Summit.`,
+  schemaJson: eventsSchema,
+  bodyHtml: `
+    <section class="sec" style="background:linear-gradient(180deg,#FFFFFF 0%,#FAF8F4 100%);padding-bottom:2rem;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="../">Home</a> / Scottsdale &amp; Valley Barber Events</div>
+        <span class="kicker">Live &amp; Annual Valley Grooming Calendar</span>
+        <h1 class="h1">Scottsdale &amp; Phoenix Valley Barber Battles, Expos &amp; Active Events</h1>
+        <p class="lead">Every active weekly gathering, annual barber battle, cutting masterclass, and industry summit happening across Scottsdale, Tempe, Phoenix, and surrounding Valley communities.</p>
+        <div class="pill-bar" style="margin-top:1.25rem;">
+          <button type="button" class="pill active" data-event-filter="All">All Valley Events (${events.length})</button>
+          <button type="button" class="pill" data-event-filter="Weekly">Active Weekly</button>
+          <button type="button" class="pill" data-event-filter="Battle">Barber Battles &amp; Festivals</button>
+          <button type="button" class="pill" data-event-filter="Education">Masterclasses &amp; Bootcamps</button>
+          <button type="button" class="pill" data-event-filter="Summit">Expos &amp; Summits</button>
+        </div>
+        <div id="bis-events-count" style="font-size:0.84rem;font-weight:700;color:var(--slate);"></div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" style="padding-top:2.25rem;">
+      <div class="wrap">
+        <div id="bis-events-grid" class="grid-2"></div>
+        <div class="card card-featured" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem;">
+          <div style="max-width:650px;">
+            <span class="badge">Promoters, Academies &amp; Supply Houses</span>
+            <h2 class="h2" style="font-size:1.5rem;margin:0.5rem 0 0.35rem;">Hosting a Barber Battle, Look-and-Learn, or Community Cut-a-Thon in the Valley?</h2>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Send us your Phoenix, Scottsdale, Tempe, Mesa, or West Valley event dates to get featured on BarbershopInScottsdale.com.</p>
+          </div>
+          <a href="../list-your-shop/" class="btn btn-copper">+ Submit a Valley Event &rarr;</a>
+        </div>
+      </div>
+    </section>
+  `
+}));
+
+// ----------------------------------------------------------------------------
+// 14. GREATER SCOTTSDALE & VALLEY BARBER, STYLIST & COSMETOLOGY SCHOOLS (/schools/)
+// ----------------------------------------------------------------------------
+const schoolsSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Greater Scottsdale & Phoenix Valley Barber, Hairstylist & Cosmetology Schools',
+  numberOfItems: schools.length,
+  itemListElement: schools.slice(0, 20).map((sc, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: `${sc.name} (${sc.city})`
+  }))
+}, null, 2);
+
+writePage('/schools/', shell({
+  base: '..',
+  route: '/schools/',
+  activeNav: 'schools',
+  title: `${schools.length} Barber, Stylist & Cosmetology Schools in Scottsdale & Phoenix Valley | Barbershop in Scottsdale`,
+  description: `Searchable directory of ${schools.length} Arizona Barbering & Cosmetology Board (bcb.az.gov) registered barber colleges, hairstylist academies, cosmetology schools, EVIT, West-MEC & GateWay CC programs across Scottsdale, Phoenix, Tempe, Mesa, Chandler, Glendale, Peoria, Surprise & Palm Valley.`,
+  schemaJson: schoolsSchema,
+  bodyHtml: `
+    <section class="sec" style="background:linear-gradient(180deg,#FFFFFF 0%,#FAF8F4 100%);padding-bottom:2rem;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="../">Home</a> / <a href="../become-a-barber-arizona/">Become a Barber</a> / Valley Schools Directory</div>
+        <span class="kicker">bcb.az.gov Registered Valley Campuses</span>
+        <h1 class="h1">Scottsdale &amp; Valley Barber, Stylist &amp; Cosmetology Schools (${schools.length} Campuses)</h1>
+        <p class="lead">Compare Board-licensed <strong>1,200-hour Barber Colleges</strong>, <strong>1,000-hour Hairstyling tracks</strong>, <strong>1,500-hour Cosmetology Academies</strong>, and low-tuition <strong>Public CTE / Community College</strong> programs across Scottsdale, Phoenix, Tempe, Mesa, Chandler, Glendale, Peoria, Surprise, Avondale &amp; Palm Valley.</p>
+
+        <div class="search-bar-box" style="margin-top:1.25rem;">
+          <input id="bis-school-search" type="search" placeholder="Search by school name, city (Scottsdale, Tempe, Mesa, Chandler, Glendale, Peoria, Surprise), EVIT, West-MEC, crossover..." style="margin-bottom:0.85rem;" />
+          <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Filter by Program Track:</div>
+          <div class="pill-bar">
+            ${['All', 'Barber', 'Cosmetology', 'Hairstylist', 'Esthetics', 'Crossover / CE', 'Instructor'].map((p, i) => `<button type="button" class="pill ${i === 0 ? 'active' : ''}" data-school-prog="${p}">${p}</button>`).join('\n            ')}
+          </div>
+          <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Filter by Covered Valley Region:</div>
+          <div class="pill-bar" style="margin-bottom:0.65rem;">
+            ${['All', 'Scottsdale', 'Phoenix', 'East Valley', 'West Valley'].map((r, i) => `<button type="button" class="pill ${i === 0 ? 'active' : ''}" data-school-region="${r}">${r === 'All' ? `All Covered Areas (${schools.length})` : r}</button>`).join('\n            ')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;">
+            <span id="bis-schools-count" style="font-weight:700;color:var(--slate);">Loading Valley schools...</span>
+            <a href="https://bcb.az.gov/schools" target="_blank" rel="noopener noreferrer" style="color:var(--copper);font-weight:700;">Verify Live Standing on bcb.az.gov &nearr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" style="padding-top:2.25rem;">
+      <div class="wrap">
+        <div id="bis-schools-grid" class="grid-3"></div>
+        <div class="card" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <h3 class="h3" style="margin:0 0 0.25rem;">Need the Exact 1,200-Hour Arizona Licensing Math?</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--muted);">Use our interactive AZ Barber Timeline &amp; Cost Calculator ($177 PCS exams + $40 initial license + tuition estimator).</p>
+          </div>
+          <a href="../become-a-barber-arizona/" class="btn btn-slate">Open AZ Licensing Calculator &rarr;</a>
+        </div>
+      </div>
+    </section>
+  `
+}));
 
 // Sync legacy partners.json so any older consumer still works
 fs.writeFileSync(

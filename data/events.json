@@ -1,0 +1,206 @@
+{
+  "updated": "2026-12-28",
+  "disclaimer": "Dates and venue drops for independent Valley barber battles and workshops are updated periodically. Always confirm exact registration times directly with event organizers or check local Phoenix Eventbrite/MBX listings.",
+  "events": [
+    {
+      "id": "fabulous-comedy-experience-scottsdale",
+      "title": "The Fabulous Comedy Experience — Free Friday Barbershop Open Mic",
+      "category": "Weekly Active · Scottsdale",
+      "status": "Active Weekly",
+      "featured": true,
+      "cadence": "Every Friday · Sign-Ups 7:30 PM · Show 8:00–10:00 PM MST",
+      "city": "North Scottsdale (Grayhawk Plaza)",
+      "venue": "Fabulous Cuts Lounge — 20701 N Scottsdale Rd, Ste 103C, Scottsdale, AZ 85255",
+      "scope": "Valley Active",
+      "highlights": [
+        "FREE entry & FREE 18+ stand-up open mic inside North Scottsdale's flagship barbershop",
+        "Complimentary pizza & drinks provided (donations welcomed)",
+        "$50 cash 1st-place contest prize + 2nd & 3rd prizes + weekly secret word challenge"
+      ],
+      "description": "Every Friday night after grooming wraps, Grayhawk Plaza transforms into Scottsdale's most electric barbershop comedy lounge — uniting local barbers, Scottsdale residents, and rising Arizona comics.",
+      "url": "https://the-fabulous-experience.pages.dev",
+      "ctaLabel": "Explore Friday Night Schedule",
+      "image": "assets/comedy-crowd-inside.jpg"
+    },
+    {
+      "id": "downtown-tempe-barber-battle",
+      "title": "Downtown Tempe Barber Battle (Multi-Round Series & Juneteenth Finale)",
+      "category": "Annual Barber Battle",
+      "status": "Annual Signature Series",
+      "featured": true,
+      "cadence": "Annual Multi-Month Spring Series · Finale in June (Juneteenth Block Party)",
+      "city": "Tempe, AZ",
+      "venue": "Mill Avenue / 2nd Sundays on Mill, Downtown Tempe",
+      "scope": "Valley Active",
+      "highlights": [
+        "Multi-round knockout brackets (prelims, quarterfinals, semifinals & Mill Ave grand finale)",
+        "Speed-fading, freestyle design & technical precision categories",
+        "Partnered with The Confess Project of America ('Beyond the Shop') for barber mental-health advocacy"
+      ],
+      "description": "One of the Phoenix Valley's signature annual barbering traditions — drawing top Arizona barbers to Downtown Tempe for live outdoor fade brackets, community fellowship, and mental-health advocacy.",
+      "url": "https://www.downtowntempe.com",
+      "ctaLabel": "Downtown Tempe Events",
+      "image": "assets/photos/scottsdale-old-town.jpg"
+    },
+    {
+      "id": "phoenix-barber-battles-popups",
+      "title": "Phoenix Indie Barber Battles & Fade Showdowns (Walter Studios & Valley Venues)",
+      "category": "Recurring Barber Battles",
+      "status": "Active Year-Round",
+      "featured": true,
+      "cadence": "Recurring Quarterly / Monthly Drops (Phoenix, Mesa & Avondale)",
+      "city": "Phoenix / Mesa / Avondale",
+      "venue": "Walter Studios & Rotating Phoenix Creative Event Spaces",
+      "scope": "Valley Active",
+      "highlights": [
+        "15-to-30-minute rapid fade, taper, freestyle design & student competition brackets",
+        "Live DJs, local clipper/shear vendor booths & barber supply pop-ups",
+        "Grassroots showcases such as King of the Blends & Valley warehouse competitions"
+      ],
+      "description": "Phoenix's independent barber battle circuit runs year-round across creative venues like Walter Studios and regional ballrooms — giving licensed barbers and Arizona barber school students live stage exposure.",
+      "url": "https://www.eventbrite.com/d/az--phoenix/barber/",
+      "ctaLabel": "Check Phoenix Eventbrite Drops",
+      "image": "assets/photos/barber-tools-clippers.jpg"
+    },
+    {
+      "id": "beam-city-hair-festival",
+      "title": "Beam City Hair Festival — Phoenix Hair & Barber Showcase",
+      "category": "Hair Festival & Showcase",
+      "status": "Annual / Recurring",
+      "featured": false,
+      "cadence": "Annual Regional Showcase (Check Phoenix Event Calendar)",
+      "city": "Phoenix, AZ",
+      "venue": "Stratus Event Center & Phoenix Metro Venues",
+      "scope": "Valley Active",
+      "highlights": [
+        "Live hair & grooming showcase spotlighting Valley barbers, braiders & stylists",
+        "Vendor marketplace, live platform demonstrations & Arizona creator networking",
+        "Open to working pros, cosmetology/barber students & local grooming fans"
+      ],
+      "description": "A high-energy Phoenix hair and grooming festival celebrating regional Arizona talent across barbering, editorial hair design, styling, and local beauty brands.",
+      "url": "https://www.eventbrite.com/d/az--phoenix/hair-show/",
+      "ctaLabel": "Track Phoenix Hair Shows",
+      "image": "assets/photos/barbershop-interior-modern.jpg"
+    },
+    {
+      "id": "pba-executive-summit-phoenix",
+      "title": "PBA Executive Summit (Professional Beauty Association)",
+      "category": "Industry Leadership Summit",
+      "status": "Scheduled · Nov 2027",
+      "featured": true,
+      "cadence": "November 8–9, 2027 (Annual Executive Conference)",
+      "city": "Phoenix / Biltmore Area",
+      "venue": "Arizona Biltmore, 2400 E Missouri Ave, Phoenix, AZ 85016",
+      "scope": "Valley Active",
+      "highlights": [
+        "Premier national business leadership summit hosted right in Phoenix",
+        "Built for multi-chair barbershop owners, salon founders, educators & grooming executives",
+        "Covers multi-unit scaling, team compensation, retention & industry trends"
+      ],
+      "description": "Hosted at the iconic Arizona Biltmore minutes from Scottsdale, the Professional Beauty Association's flagship Executive Summit brings national grooming and beauty business leaders to the Valley.",
+      "url": "https://www.probeauty.org",
+      "ctaLabel": "Professional Beauty Assoc.",
+      "image": "assets/photos/scottsdale-camelback.jpg"
+    },
+    {
+      "id": "hairbrained-live-scottsdale",
+      "title": "Hairbrained Live Academy (Hb Sessions) & Brand Masterclasses",
+      "category": "Education & Masterclass",
+      "status": "Recurring in Scottsdale",
+      "featured": false,
+      "cadence": "Seasonal Intimate Technical Workshops in Scottsdale",
+      "city": "Scottsdale, AZ",
+      "venue": "Scottsdale Boutique Academies & Resort Studios",
+      "scope": "Valley Active",
+      "highlights": [
+        "Hands-on scissor geometry, modern texture & razor-cutting mechanics",
+        "Small-group critiques plus social media portfolio & brand building",
+        "Ideal for barbers & stylists elevating Scottsdale luxury chair tickets"
+      ],
+      "description": "Scottsdale serves as Arizona's premier destination for intimate, high-craft cutting workshops and visiting platform artist masterclasses (including Hairbrained Live Sessions and national brand educators).",
+      "url": "https://www.hairbrained.me",
+      "ctaLabel": "Explore Hairbrained Live",
+      "image": "assets/photos/barber-shave-craft.jpg"
+    },
+    {
+      "id": "phoenix-5-day-precision-bootcamp",
+      "title": "5-Day Precision Haircutting Bootcamp (Barber.josh.o.p)",
+      "category": "Hands-On Bootcamp",
+      "status": "Scheduled · Oct 2027",
+      "featured": false,
+      "cadence": "October 2027 (5-Day Intensive Workshop)",
+      "city": "Phoenix, AZ",
+      "venue": "DoubleTree Suites by Hilton Phoenix",
+      "scope": "Valley Active",
+      "highlights": [
+        "Intensive 5-day precision haircutting & graduation system",
+        "Live model work, modern scissor-over-comb & structured consultation methods",
+        "Focused on transforming working barbers into high-ticket precision specialists"
+      ],
+      "description": "A deep-dive traveling precision cutting bootcamp visiting Phoenix for barbers and stylists who want to master structured graduation, natural grow-outs, and premium pricing.",
+      "url": "https://www.eventbrite.com/d/az--phoenix/barber-class/",
+      "ctaLabel": "Find AZ Barber Classes",
+      "image": "assets/photos/barber-beard-shave.jpg"
+    },
+    {
+      "id": "az-barber-continuing-ed-look-learn",
+      "title": "Valley Look-and-Learn & Continuing Education Clinics (Tempe & Phoenix)",
+      "category": "Workshops & CE",
+      "status": "Active Year-Round",
+      "featured": false,
+      "cadence": "Ongoing Sunday/Monday Classes & Stylist-to-Barber Crossovers",
+      "city": "Tempe & Phoenix",
+      "venue": "AZ Barber & Beauty Academy (Tempe), EZ Barber School & Supply Houses",
+      "scope": "Valley Active",
+      "highlights": [
+        "Hands-on fading, tapering, razor detailing, texturizing & perming modules",
+        "250-hour Stylist-to-Barber crossover pathways for licensed AZ cosmetologists",
+        "Regular Sunday/Monday distributor demos hosted by local Phoenix barber supply stores"
+      ],
+      "description": "Year-round technical workshops across Tempe and Phoenix designed for working barbers, apprentices, and cosmetologists sharpening skin fades and straight-razor mastery.",
+      "url": "../arizona-barber-and-cosmetology-schools/",
+      "ctaLabel": "Browse AZ Academies",
+      "image": "assets/shop-floor-scottsdale.jpg"
+    },
+    {
+      "id": "womens-health-beauty-expo-scottsdale",
+      "title": "Scottsdale & Valley Health, Beauty & Grooming Expos",
+      "category": "Regional Consumer Expo",
+      "status": "Recurring · 2027 Tour",
+      "featured": false,
+      "cadence": "Scheduled Valley Stops Throughout 2027",
+      "city": "Scottsdale, AZ",
+      "venue": "Hilton Scottsdale Resort & Villas & Regional Resort Venues",
+      "scope": "Valley Active",
+      "highlights": [
+        "Local Scottsdale aesthetics, grooming, wellness & skincare exhibitors",
+        "Great local networking venue for full-service barbershops & stylists",
+        "Live stage demos and Valley brand showcases"
+      ],
+      "description": "Regional Scottsdale resort expos spotlighting grooming, aesthetics, scalp wellness, and local beauty businesses across Maricopa County.",
+      "url": "https://www.eventbrite.com/d/az--scottsdale/beauty-expo/",
+      "ctaLabel": "View Scottsdale Expos",
+      "image": "assets/photos/scottsdale-waterfront.jpg"
+    },
+    {
+      "id": "vs-barbershop-leadership-summit",
+      "title": "Arizona Franchise & Multi-Chair Barbershop Summits (V's Barbershop HQ)",
+      "category": "Shop Owner Conference",
+      "status": "Annual / Periodic",
+      "featured": false,
+      "cadence": "Periodic Annual Conferences in Phoenix / Scottsdale",
+      "city": "Phoenix / Scottsdale, AZ",
+      "venue": "Phoenix-Scottsdale Resort Conference Venues",
+      "scope": "Valley Active",
+      "highlights": [
+        "Rooted right in Phoenix (founded in Arcadia in 1999)",
+        "Classic barbershop hospitality standards, straight-razor workshops & multi-unit leadership",
+        "Showcases Arizona's influence on modern American barbershop culture"
+      ],
+      "description": "Phoenix is home to major national barbershop founders and multi-chair operators who host periodic leadership summits and craft clinics across the Valley.",
+      "url": "https://vbarbershop.com",
+      "ctaLabel": "Explore Brand History",
+      "image": "assets/grayhawk-plaza-aerial.jpg"
+    }
+  ]
+}

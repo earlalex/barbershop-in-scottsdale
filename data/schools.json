@@ -1,0 +1,620 @@
+{
+  "updated": "2026-12-28",
+  "boardPortal": "https://bcb.az.gov/schools",
+  "disclaimer": "Compiled from official Arizona Barbering and Cosmetology Board (bcb.az.gov) Central Arizona / Maricopa County school listings serving Greater Scottsdale, Phoenix, Tempe, Mesa, Chandler, Glendale, Peoria, Surprise, Avondale, Buckeye & Palm Valley. Always verify active license standing and schedules directly at bcb.az.gov/schools before enrolling.",
+  "schools": [
+    {
+      "id": "toni-guy-scottsdale",
+      "name": "Toni & Guy Hairdressing Academy",
+      "region": "Scottsdale",
+      "city": "Scottsdale, AZ 85250",
+      "address": "8939 E Talking Stick Way, Ste B-2, Scottsdale, AZ 85250",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Precision cutting & modern styling foundation",
+      "website": "https://toniguy.edu",
+      "notes": "Internationally recognized cutting methodology located right on Scottsdale's Talking Stick corridor."
+    },
+    {
+      "id": "sally-rogerson-scottsdale",
+      "name": "Sally Rogerson Academy",
+      "region": "Scottsdale",
+      "city": "Scottsdale, AZ 85260",
+      "address": "16600 N Thompson Peak Pkwy, Scottsdale, AZ 85260",
+      "programs": [
+        "Hairstylist",
+        "Advanced Cutting"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Hairstyling & precision scissor craft focus (North Scottsdale)",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "North Scottsdale academy specializing in structured hairstyling and advanced cutting mechanics."
+    },
+    {
+      "id": "art-of-beauty-scottsdale",
+      "name": "The Art of Beauty Academy",
+      "region": "Scottsdale",
+      "city": "Scottsdale, AZ 85250",
+      "address": "9011 E Talking Stick Way, Scottsdale, AZ 85250",
+      "programs": [
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Board-licensed Scottsdale cosmetology & beauty training",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Licensed Scottsdale beauty campus situated near Talking Stick and McCormick Ranch."
+    },
+    {
+      "id": "desert-west-barber-college",
+      "name": "Desert West Barber College",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85035",
+      "address": "2828 N 51st Ave, Ste 160, Phoenix, AZ 85035",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs AZ Barber License curriculum & state board exam prep",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Dedicated Board-licensed Phoenix barber college covering classic cuts, fades, shaves & PCS testing."
+    },
+    {
+      "id": "hair-js-barber-training",
+      "name": "Hair J's Barber Training Center",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85033",
+      "address": "7602 W Indian School Rd, Phoenix, AZ 85033",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Barbering · High-volume live clinic floor",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Hands-on West Phoenix barber training center emphasizing fade execution, straight-razor work & floor speed."
+    },
+    {
+      "id": "lovatos-barber-school",
+      "name": "Lovato's Barber School",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85015",
+      "address": "5029 N 7th Ave, Phoenix, AZ 85015",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Traditional & Modern Barbering",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Central Phoenix barber school focused on clipper graduation, tapers, shaving & AZ licensing readiness."
+    },
+    {
+      "id": "arandas-barber-college",
+      "name": "Aranda's Barber Styling College",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85017",
+      "address": "6025 N 27th Ave, Ste 23, Phoenix, AZ 85017",
+      "programs": [
+        "Barber",
+        "Hairstylist"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Barber Styling curriculum",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Long-standing Phoenix barber-styling college registered with the Arizona Barbering & Cosmetology Board."
+    },
+    {
+      "id": "izzy-barber-school",
+      "name": "Izzy Barber School (Arizona Barber Styling College)",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85009",
+      "address": "2842 W Van Buren St, Phoenix, AZ 85009",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs AZ Barber Program",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Dedicated Phoenix barber school preparing apprentices for Arizona NIC written and practical boards."
+    },
+    {
+      "id": "ots-barber-college",
+      "name": "OT's Barber College",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85067",
+      "address": "3940 N 83rd Ave, Phoenix, AZ 85067",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Full AZ Barbering & Clinic Floor",
+      "website": "https://otsbarbercollege.net",
+      "notes": "Comprehensive barbering theory, fades, razor work & real client clinic training in West Phoenix."
+    },
+    {
+      "id": "phoenix-barber-school",
+      "name": "Phoenix Barber School",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85051",
+      "address": "3529 W Northern Ave, Phoenix, AZ 85051",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Licensed Barber Track",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "North-Central Phoenix barber college offering practical floor hours and state board readiness."
+    },
+    {
+      "id": "sams-barber-styling",
+      "name": "Sam's Barber & Styling School",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85042",
+      "address": "6008 S Central Ave, Phoenix, AZ 85042",
+      "programs": [
+        "Barber",
+        "Hairstylist"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Barber & Styling",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Established South Phoenix barber and styling school serving generations of Arizona barbers."
+    },
+    {
+      "id": "pv-barbers-academy",
+      "name": "PV Barbers Academy",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85032 (Near North Scottsdale)",
+      "address": "E Greenway Rd Corridor, Phoenix, AZ 85032",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Barbering — Convenient to North Scottsdale & Desert Ridge",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "North Valley barber academy minutes from Kierland, Desert Ridge, and North Scottsdale."
+    },
+    {
+      "id": "clips-barber-academy",
+      "name": "Clips Barber Academy",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "Phoenix Metro, AZ (Verify campus via clipsbarberacademy.com)",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Modern Barbering & Board Prep",
+      "website": "https://clipsbarberacademy.com",
+      "notes": "Modern Phoenix barber academy focusing on precision fades, tapers, beard design, and licensing."
+    },
+    {
+      "id": "ez-barber-school",
+      "name": "EZ Barber School",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "Phoenix Metro, AZ (Verify campus via ezbarberschool.com)",
+      "programs": [
+        "Barber",
+        "Crossover / CE"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs Barber · 250-hr Stylist-to-Barber Crossover · 350-hr Int'l Track",
+      "website": "https://ezbarberschool.com",
+      "notes": "Notable for accelerated 250-hour Stylist-to-Barber crossover training for licensed cosmetologists."
+    },
+    {
+      "id": "gateway-community-college",
+      "name": "GateWay Community College — Beauty & Wellness (Maricopa CC)",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85034",
+      "address": "108 N 40th St, Phoenix, AZ 85034",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist",
+        "Esthetics",
+        "Instructor"
+      ],
+      "schoolType": "Public Community College",
+      "hoursNote": "Public per-credit tuition · AAS Degree, Cosmetology, Esthetics & Instructor Certificates",
+      "website": "https://www.gatewaycc.edu",
+      "notes": "Maricopa Community Colleges' flagship public beauty & wellness hub — lower public tuition, FAFSA & credit transfer from West-MEC/EVIT."
+    },
+    {
+      "id": "paul-mitchell-phoenix",
+      "name": "Paul Mitchell The School — Phoenix",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85017",
+      "address": "3423 W Bethany Home Rd, Phoenix, AZ 85017",
+      "programs": [
+        "Cosmetology",
+        "Barber",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Structured men's grooming & color curriculum",
+      "website": "https://paulmitchell.edu/phoenix",
+      "notes": "Nationally accredited Phoenix campus covering precision cutting, men's fades/grooming, texture & salon business."
+    },
+    {
+      "id": "studio-academy-beauty-phoenix",
+      "name": "The Studio Academy of Beauty",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "N 19th Ave Corridor, Phoenix, AZ",
+      "programs": [
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Financial aid options available",
+      "website": "https://tsaob.com",
+      "notes": "Accredited Phoenix beauty academy offering cosmetology, esthetics, and flexible student schedules."
+    },
+    {
+      "id": "avalon-institute-phoenix",
+      "name": "Avalon Institute — Phoenix",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "Phoenix Campus, Phoenix, AZ",
+      "programs": [
+        "Cosmetology",
+        "Esthetics",
+        "Instructor"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Esthetics, Makeup & Teacher Training",
+      "website": "https://avalon.edu",
+      "notes": "Multi-campus Arizona school providing cosmetology, skincare, makeup artistry, and educator certification."
+    },
+    {
+      "id": "empire-beauty-phoenix",
+      "name": "Empire Beauty School — Phoenix",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "Phoenix Campus, Phoenix, AZ",
+      "programs": [
+        "Cosmetology",
+        "Instructor"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology & Educator Training (NACCAS Accredited)",
+      "website": "https://www.empire.edu",
+      "notes": "National accredited cosmetology institution with multiple Arizona campuses and federal aid eligibility."
+    },
+    {
+      "id": "turning-point-phoenix",
+      "name": "Turning Point Beauty College — Phoenix",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85031",
+      "address": "5127 W Indian School Rd, Ste 125, Phoenix, AZ 85031",
+      "programs": [
+        "Barber",
+        "Cosmetology",
+        "Esthetics",
+        "Instructor"
+      ],
+      "schoolType": "Dual Barber & Cosmetology",
+      "hoursNote": "1,200 hrs Barbering & 1,500 hrs Cosmetology under one roof",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Full-spectrum Phoenix campus offering both Barbering and Cosmetology licensing tracks plus instructor training."
+    },
+    {
+      "id": "bbs-beauty-academy",
+      "name": "BB's Beauty Academy",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85022",
+      "address": "2307 E Bell Rd, Phoenix, AZ 85022",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "North Phoenix campus minutes from Desert Ridge & Scottsdale",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Board-registered North Phoenix beauty academy conveniently located along Bell Road."
+    },
+    {
+      "id": "protege-college-cosmetology",
+      "name": "Protégé College of Cosmetology",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ",
+      "address": "Phoenix, AZ (Registered via bcb.az.gov)",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Board-approved Arizona cosmetology curriculum",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Arizona Board-registered cosmetology college in the Phoenix metro."
+    },
+    {
+      "id": "southwest-leadership-academy",
+      "name": "Southwest Leadership Academy",
+      "region": "Phoenix",
+      "city": "Phoenix, AZ 85043",
+      "address": "4301 W Fillmore St, Phoenix, AZ 85043",
+      "programs": [
+        "Barber",
+        "Cosmetology"
+      ],
+      "schoolType": "Charter / CTE Program",
+      "hoursNote": "High school career & technical grooming pathway",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Board-listed Phoenix educational program preparing students for Arizona grooming careers."
+    },
+    {
+      "id": "az-barber-academy-tempe",
+      "name": "AZ Barber & Beauty Academy",
+      "region": "East Valley",
+      "city": "Tempe, AZ 85282",
+      "address": "1425 W Southern Ave, Ste 4, Tempe, AZ 85282",
+      "programs": [
+        "Barber",
+        "Cosmetology",
+        "Crossover / CE"
+      ],
+      "schoolType": "Dual Barber & Cosmetology",
+      "hoursNote": "1,200 hrs Barbering · Continuing Ed classes for licensed pros",
+      "website": "https://azbarberacademy.com",
+      "notes": "Top Tempe academy offering full licensing plus continuing-education fading, tapering & color workshops."
+    },
+    {
+      "id": "aveda-institute-tempe",
+      "name": "Aveda Institute — Phoenix (Tempe Campus)",
+      "region": "East Valley",
+      "city": "Tempe, AZ 85284",
+      "address": "8475 S Emerald Dr, Tempe, AZ 85284",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist",
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Plant-based luxury salon & spa education",
+      "website": "https://avedainstitutephoenix.com",
+      "notes": "High-end Tempe institute popular with students targeting luxury Scottsdale & Paradise Valley salons."
+    },
+    {
+      "id": "southwest-institute-natural-aesthetics",
+      "name": "Southwest Institute of Natural Aesthetics (SWINA)",
+      "region": "East Valley",
+      "city": "Tempe, AZ 85282",
+      "address": "1460 E Southern Ave, Tempe, AZ 85282",
+      "programs": [
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "600+ hrs Holistic Esthetics & Skincare Licensing",
+      "website": "https://swina.edu",
+      "notes": "Premier holistic skincare & esthetics school in Tempe for barbers/stylists adding facial services."
+    },
+    {
+      "id": "evit-mesa-barber-cosmo",
+      "name": "EVIT — East Valley Institute of Technology (Barbering & Cosmetology)",
+      "region": "East Valley",
+      "city": "Mesa, AZ 85212",
+      "address": "6625 S Power Rd (East) & 1601 W Main St (Main), Mesa, AZ",
+      "programs": [
+        "Barber",
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Public CTE District",
+      "hoursNote": "Tuition-free for eligible East Valley HS students · Affordable adult tuition",
+      "website": "https://www.evit.edu",
+      "notes": "One of Arizona's premier public CTE districts with state-of-the-art on-campus barbering and cosmetology floors."
+    },
+    {
+      "id": "avalon-institute-mesa",
+      "name": "Avalon Institute — Mesa",
+      "region": "East Valley",
+      "city": "Mesa, AZ",
+      "address": "Mesa Campus, Mesa, AZ",
+      "programs": [
+        "Cosmetology",
+        "Esthetics",
+        "Instructor"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Esthetics & Educator Programs",
+      "website": "https://avalon.edu",
+      "notes": "East Valley Avalon campus serving Mesa, Tempe, Gilbert, and South Scottsdale students."
+    },
+    {
+      "id": "intl-academy-hair-design",
+      "name": "International Academy of Hair Design",
+      "region": "East Valley",
+      "city": "Tempe / Mesa, AZ",
+      "address": "Tempe / Mesa Corridor, AZ",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Focused hair design, cutting, color & styling training",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Dedicated East Valley hair design school focused on salon-ready cutting and styling skills."
+    },
+    {
+      "id": "don-villa-mesa",
+      "name": "Don Villa Beauty School",
+      "region": "East Valley",
+      "city": "Mesa, AZ 85202",
+      "address": "1837 W Guadalupe Rd, Ste 118, Mesa, AZ 85202",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Board-registered Mesa cosmetology school",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Registered Mesa beauty college preparing students for Arizona state licensing exams."
+    },
+    {
+      "id": "saigon-beauty-mesa",
+      "name": "Saigon Beauty Institute",
+      "region": "East Valley",
+      "city": "Mesa, AZ 85201",
+      "address": "1833 W Main St, Ste 105, Mesa, AZ 85201",
+      "programs": [
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Board-licensed Mesa beauty & nail/skin training",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Mesa institute registered with the Arizona Barbering and Cosmetology Board."
+    },
+    {
+      "id": "international-barber-college-chandler",
+      "name": "International Barber College — Chandler",
+      "region": "East Valley",
+      "city": "Chandler, AZ 85226",
+      "address": "7200 W Chandler Blvd, #5, Chandler, AZ 85226",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs AZ Barber License Program",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Dedicated East Valley barber college serving Chandler, Gilbert, Ahwatukee, and Tempe."
+    },
+    {
+      "id": "g-skin-beauty-chandler",
+      "name": "G Skin & Beauty Institute — Chandler",
+      "region": "East Valley",
+      "city": "Chandler, AZ 85249",
+      "address": "5080 S Gilbert Rd, Chandler, AZ 85249",
+      "programs": [
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Cosmetology & Advanced Esthetics (Chandler/Gilbert border)",
+      "website": "https://gskinbeautyinstitute.edu",
+      "notes": "Modern Chandler/Gilbert beauty institute known for esthetics and full cosmetology tracks."
+    },
+    {
+      "id": "empire-beauty-chandler",
+      "name": "Empire Beauty School — Chandler",
+      "region": "East Valley",
+      "city": "Chandler, AZ",
+      "address": "Chandler Campus (Serving Chandler & Gilbert), AZ",
+      "programs": [
+        "Cosmetology",
+        "Instructor"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology & Educator Certification",
+      "website": "https://www.empire.edu",
+      "notes": "East Valley Empire campus serving Chandler, Gilbert, Mesa, and Tempe."
+    },
+    {
+      "id": "turning-point-chandler",
+      "name": "Turning Point Beauty College — Chandler",
+      "region": "East Valley",
+      "city": "Chandler, AZ",
+      "address": "Chandler Campus, AZ",
+      "programs": [
+        "Barber",
+        "Cosmetology",
+        "Esthetics"
+      ],
+      "schoolType": "Dual Barber & Cosmetology",
+      "hoursNote": "Barbering, Cosmetology, Esthetics & Instructor Programs",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "East Valley branch of Turning Point Beauty College covering multi-license pathways."
+    },
+    {
+      "id": "all-american-barber-glendale",
+      "name": "All American Barber Academy",
+      "region": "West Valley",
+      "city": "Glendale, AZ 85301",
+      "address": "5834 N 43rd Ave, Glendale, AZ 85301",
+      "programs": [
+        "Barber"
+      ],
+      "schoolType": "Barber College",
+      "hoursNote": "1,200 hrs AZ Barber License Program",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Well-known West Valley barber college serving Glendale, Peoria, and Phoenix."
+    },
+    {
+      "id": "kor-beauty-peoria",
+      "name": "KOR Beauty Academy",
+      "region": "West Valley",
+      "city": "Peoria, AZ 85382",
+      "address": "16610 N 75th Ave, #103, Peoria, AZ 85382",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Board-approved West Valley cosmetology training",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Peoria beauty academy conveniently located near Loop 101 and Bell Road."
+    },
+    {
+      "id": "skin-makeup-institute-peoria",
+      "name": "The Skin & Makeup Institute of Arizona",
+      "region": "West Valley",
+      "city": "Peoria, AZ 85381",
+      "address": "7547 W Greenway Rd, #500, Peoria, AZ 85381",
+      "programs": [
+        "Esthetics"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "Licensed Esthetics & Makeup Artistry",
+      "website": "https://bcb.az.gov/schools",
+      "notes": "Specialized West Valley skincare and makeup training campus in Peoria."
+    },
+    {
+      "id": "west-mec-surprise-cosmo",
+      "name": "West-MEC Northwest Campus — Cosmetology",
+      "region": "West Valley",
+      "city": "Surprise, AZ 85374",
+      "address": "13201 W Grand Ave, Surprise, AZ 85374",
+      "programs": [
+        "Cosmetology",
+        "Hairstylist"
+      ],
+      "schoolType": "Public CTE District",
+      "hoursNote": "Public CTE career pathway partnered with Maricopa Community Colleges",
+      "website": "https://west-mec.edu",
+      "notes": "Western Maricopa public CTE campus preparing students for Arizona Cosmetology licensure at public rates."
+    },
+    {
+      "id": "west-mec-buckeye-hairstyling",
+      "name": "West-MEC Southwest Campus — Hairstyling",
+      "region": "West Valley",
+      "city": "Buckeye / Goodyear Area, AZ",
+      "address": "N Verrado Way, Buckeye, AZ (Serving Palm Valley & Goodyear)",
+      "programs": [
+        "Hairstylist"
+      ],
+      "schoolType": "Public CTE District",
+      "hoursNote": "1,000 hrs Focused AZ Hairstylist License Track (No skin/nails filler)",
+      "website": "https://west-mec.edu",
+      "notes": "Directly serves Palm Valley, Goodyear, and Buckeye students pursuing Arizona's focused Hairstyling license."
+    },
+    {
+      "id": "empire-beauty-avondale",
+      "name": "Empire Beauty School — Avondale",
+      "region": "West Valley",
+      "city": "Avondale / Goodyear Area, AZ",
+      "address": "Avondale Campus (Minutes from Palm Valley), AZ",
+      "programs": [
+        "Cosmetology",
+        "Instructor"
+      ],
+      "schoolType": "Private Academy",
+      "hoursNote": "1,500 hrs Cosmetology · Closest accredited cosmetology campus to Palm Valley",
+      "website": "https://www.empire.edu",
+      "notes": "Serves Palm Valley, Goodyear, Litchfield Park, and Southwest Valley cosmetology students."
+    }
+  ]
+}

@@ -13,9 +13,15 @@ const walkInSig = createSignal(false, 'boolean');
 const openNowSig = createSignal(false, 'boolean');
 const querySig = createSignal('', 'string');
 const categorySig = createSignal('All', 'string');
+const eventFilterSig = createSignal('All', 'string');
+const schoolProgSig = createSignal('All', 'string');
+const schoolRegionSig = createSignal('All', 'string');
+const schoolQuerySig = createSignal('', 'string');
 
 let allShops = [];
 let allArticles = [];
+let allEvents = [];
+let allSchools = [];
 let liveMapInstance = null;
 let liveMarkersLayer = null;
 let claimedSlugs = new Set(['fabulous-cuts']);
@@ -858,16 +864,116 @@ function initListingForm() {
   });
 }
 
+function renderEvents() {
+  const grid = document.getElementById('bis-events-grid');
+  if (!grid) return;
+  const f = eventFilterSig.get();
+  const filtered = allEvents.filter((ev) => {
+    if (f === 'All') return true;
+    const blob = `${ev.category} ${ev.status} ${ev.title} ${ev.cadence}`.toLowerCase();
+    if (f === 'Weekly') return /weekly|friday/i.test(blob);
+    if (f === 'Battle') return /battle|festival|showdown/i.test(blob);
+    if (f === 'Education') return /education|masterclass|bootcamp|workshop|continuing/i.test(blob);
+    if (f === 'Summit') return /summit|expo|conference/i.test(blob);
+    return true;
+  });
+
+  const countEl = document.getElementById('bis-events-count');
+  if (countEl) countEl.textContent = `Showing ${filtered.length} active Scottsdale & Phoenix Valley event${filtered.length === 1 ? '' : 's'}`;
+
+  grid.innerHTML = filtered
+    .map((ev) => {
+      const href = ev.url?.startsWith('http') ? ev.url : `${BASE}/${String(ev.url || '').replace(/^\.\.\//, '')}`;
+      return `
+        <article class="card ${ev.featured ? 'card-featured' : ''}" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+          <div style="position:relative;aspect-ratio:16/9;background:#14171D;overflow:hidden;border-bottom:1px solid var(--border);">
+            <img src="${esc(resolveImg(ev.image))}" alt="${esc(ev.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <span class="badge" style="position:absolute;top:0.7rem;left:0.7rem;background:${ev.featured ? '#B84A27' : 'rgba(20,23,29,0.9)'};color:#FFF;border:none;">${esc(ev.status)}</span>
+            <span class="badge badge-slate" style="position:absolute;top:0.7rem;right:0.7rem;background:rgba(255,255,255,0.94);">${esc(ev.city)}</span>
+          </div>
+          <div style="padding:1.4rem;display:flex;flex-direction:column;flex:1;gap:0.55rem;">
+            <div style="font-size:0.73rem;font-weight:800;text-transform:uppercase;color:var(--copper);">${esc(ev.category)}</div>
+            <h3 class="h3" style="margin:0;">${esc(ev.title)}</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink);"><strong>Schedule:</strong> ${esc(ev.cadence)}</p>
+            <p style="margin:0;font-size:0.82rem;color:var(--muted);"><strong>Venue:</strong> ${esc(ev.venue)}</p>
+            <p style="margin:0.2rem 0 0;font-size:0.88rem;color:#3E4554;">${esc(ev.description)}</p>
+            <ul style="margin:0.35rem 0 0.85rem;padding-left:1.2rem;font-size:0.83rem;color:var(--muted);flex:1;">
+              ${(ev.highlights || []).map((h) => `<li style="margin-bottom:0.25rem;">${esc(h)}</li>`).join('')}
+            </ul>
+            <a href="${esc(href)}" ${ev.url?.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${ev.featured ? 'btn-copper' : 'btn-slate'}" style="margin-top:auto;">${esc(ev.ctaLabel || 'Event Details')} &rarr;</a>
+          </div>
+        </article>`;
+    })
+    .join('');
+}
+
+function renderSchools() {
+  const grid = document.getElementById('bis-schools-grid');
+  if (!grid) return;
+  const prog = schoolProgSig.get();
+  const region = schoolRegionSig.get();
+  const q = schoolQuerySig.get().trim().toLowerCase();
+
+  const filtered = allSchools.filter((sc) => {
+    const pOk = prog === 'All' || (sc.programs || []).some((p) => p.toLowerCase() === prog.toLowerCase());
+    const rOk = region === 'All' || sc.region === region;
+    const qOk =
+      !q ||
+      [sc.name, sc.city, sc.region, sc.address, sc.schoolType, sc.hoursNote, sc.notes, ...(sc.programs || [])]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    return pOk && rOk && qOk;
+  });
+
+  const countEl = document.getElementById('bis-schools-count');
+  if (countEl) countEl.textContent = `Showing ${filtered.length} of ${allSchools.length} Greater Scottsdale & Valley schools`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:2rem;"><h3 class="h3">No schools match that exact filter</h3><p style="color:var(--muted);">Reset your program or region filter above to view all ${allSchools.length} registered Valley campuses.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((sc) => {
+      const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${sc.name} ${sc.address}`)}`;
+      const isPublic = /public|cte|community/i.test(sc.schoolType || '');
+      return `
+        <article class="card" style="display:flex;flex-direction:column;gap:0.55rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span class="badge ${isPublic ? 'badge-sage' : ''}">${esc(sc.schoolType)}</span>
+            <span style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--muted);">${esc(sc.region)}</span>
+          </div>
+          <h3 class="h3" style="margin:0.15rem 0 0;">${esc(sc.name)}</h3>
+          <p style="margin:0;font-size:0.83rem;color:var(--ink);"><strong>Campus:</strong> ${esc(sc.address)}</p>
+          <p style="margin:0;font-size:0.82rem;color:var(--copper);font-weight:700;">${esc(sc.hoursNote)}</p>
+          <p style="margin:0.1rem 0 0;font-size:0.85rem;color:var(--muted);flex:1;">${esc(sc.notes)}</p>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin:0.25rem 0 0.5rem;">
+            ${(sc.programs || []).map((p) => `<span style="font-size:0.72rem;background:var(--surface-alt);border:1px solid var(--border);padding:2px 8px;border-radius:999px;font-weight:700;">${esc(p)}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+            <a href="${esc(sc.website || 'https://bcb.az.gov/schools')}" target="_blank" rel="noopener noreferrer" class="btn btn-slate" style="flex:1;padding:0.55rem 0.8rem;font-size:0.76rem;">Program / Board Info &rarr;</a>
+            <a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.55rem 0.75rem;font-size:0.76rem;">Map</a>
+          </div>
+        </article>`;
+    })
+    .join('');
+}
+
 async function boot() {
   initLiveDesertWeather();
 
   try {
-    const [sRes, gRes] = await Promise.all([
+    const [sRes, gRes, eRes, scRes] = await Promise.all([
       fetch(`${BASE}/data/shops.json`),
       fetch(`${BASE}/data/guides.json`),
+      fetch(`${BASE}/data/events.json`),
+      fetch(`${BASE}/data/schools.json`),
     ]);
     if (sRes.ok) allShops = (await sRes.json()).shops || [];
     if (gRes.ok) allArticles = (await gRes.json()).articles || [];
+    if (eRes.ok) allEvents = (await eRes.json()).events || [];
+    if (scRes.ok) allSchools = (await scRes.json()).schools || [];
   } catch (err) {
     console.warn('[BarbershopInScottsdale]: Data load error', err);
   }
@@ -878,9 +984,15 @@ async function boot() {
   openNowSig.subscribe(renderDirectory);
   querySig.subscribe(renderDirectory);
   categorySig.subscribe(renderGuides);
+  eventFilterSig.subscribe(renderEvents);
+  schoolProgSig.subscribe(renderSchools);
+  schoolRegionSig.subscribe(renderSchools);
+  schoolQuerySig.subscribe(renderSchools);
 
   renderDirectory();
   renderGuides();
+  renderEvents();
+  renderSchools();
   initAzLicenseCalculator();
   initChairIncomeCalculator();
   initGuardChart();
@@ -918,6 +1030,31 @@ async function boot() {
       btn.classList.add('active');
       categorySig.set(btn.dataset.catFilter);
     });
+  });
+
+  document.querySelectorAll('[data-event-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-event-filter]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      eventFilterSig.set(btn.dataset.eventFilter);
+    });
+  });
+  document.querySelectorAll('[data-school-prog]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-school-prog]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      schoolProgSig.set(btn.dataset.schoolProg);
+    });
+  });
+  document.querySelectorAll('[data-school-region]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-school-region]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      schoolRegionSig.set(btn.dataset.schoolRegion);
+    });
+  });
+  document.getElementById('bis-school-search')?.addEventListener('input', (e) => {
+    schoolQuerySig.set(e.target.value || '');
   });
 
   const modal = document.getElementById('guide-modal');
