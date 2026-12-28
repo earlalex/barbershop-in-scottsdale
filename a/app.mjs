@@ -29,8 +29,9 @@ let flagshipConfig = {
   name: 'Fabulous Cuts',
   bookingUrl: `${FLAGSHIP_HUB_ORIGIN}/contact`,
   promoCode: 'SAVE5',
-  payPerLeadPriceUsd: 15,
-  monthlyPlanPriceUsd: 149,
+  leadFeePercent: 5,
+  payPerLeadPriceUsd: 1,
+  monthlyPlanPriceUsd: 49,
 };
 
 function esc(s) {
@@ -293,12 +294,12 @@ function openLeadConciergeModal(shopId) {
         <div>
           <label for="cl-service">Desired Service *</label>
           <select id="cl-service">
-            <option value="Men's Haircut / Skin Fade">Men's Haircut / Skin Fade ($45)</option>
-            <option value="Haircut + Beard Sculpt & Razor Lineup">Haircut + Beard Sculpt &amp; Razor Lineup</option>
-            <option value="Traditional Hot Towel Straight-Razor Shave">Traditional Hot Towel Straight-Razor Shave</option>
-            <option value="Beard Trim & Lineup">Beard Trim &amp; Lineup</option>
-            <option value="Kids / Family Haircut">Kids / Family Haircut</option>
-            <option value="Women's / Executive Cut & Styling">Women's / Executive Cut &amp; Styling</option>
+            <option value="Men's Haircut / Skin Fade" data-price="45">Men's Haircut / Skin Fade (~$45)</option>
+            <option value="Haircut + Beard Sculpt & Razor Lineup" data-price="65">Haircut + Beard Sculpt &amp; Razor Lineup (~$65)</option>
+            <option value="Traditional Hot Towel Straight-Razor Shave" data-price="50">Traditional Hot Towel Straight-Razor Shave (~$50)</option>
+            <option value="Beard Trim & Lineup" data-price="30">Beard Trim &amp; Lineup (~$30)</option>
+            <option value="Kids / Family Haircut" data-price="30">Kids / Family Haircut (~$30)</option>
+            <option value="Full Executive Cut + Shave + Facial" data-price="100">Full Executive Cut + Shave + Facial (~$100)</option>
           </select>
         </div>
       </div>
@@ -333,7 +334,9 @@ function openLeadConciergeModal(shopId) {
     const name = document.getElementById('cl-name')?.value.trim() || '';
     const phone = document.getElementById('cl-phone')?.value.trim() || '';
     const email = document.getElementById('cl-email')?.value.trim() || '';
-    const service = document.getElementById('cl-service')?.value || 'Haircut';
+    const serviceEl = document.getElementById('cl-service');
+    const service = serviceEl?.value || 'Haircut';
+    const servicePriceUsd = Number(serviceEl?.selectedOptions?.[0]?.dataset?.price || 45);
     const preferredTime = document.getElementById('cl-time')?.value.trim() || 'Flexible';
     const hp = document.getElementById('cl-hp')?.value || '';
 
@@ -357,6 +360,7 @@ function openLeadConciergeModal(shopId) {
           phone,
           email,
           service,
+          servicePriceUsd,
           preferredTime,
           requestedShopSlug: shop.id,
           requestedShopName: shop.name,
@@ -788,7 +792,8 @@ function initListingForm() {
       website: document.getElementById('ls-website')?.value.trim() || '',
       hours: document.getElementById('ls-hours')?.value.trim() || '',
       services: document.getElementById('ls-services')?.value.trim() || '',
-      billingModel: document.getElementById('ls-type')?.value || 'pay_per_lead',
+      billingModel: document.getElementById('ls-type')?.value || 'percentage_per_lead',
+      avgTicketUsd: Number(document.getElementById('ls-avg-ticket')?.value || 45),
       notes: document.getElementById('ls-notes')?.value.trim() || '',
     };
 
@@ -819,6 +824,7 @@ function initListingForm() {
           hours: payload.hours,
           services: payload.services,
           billingModel: payload.billingModel,
+          avgTicketUsd: payload.avgTicketUsd,
           notes: payload.notes,
           sourceDirectory: window.location.origin,
           returnUrl: window.location.href,

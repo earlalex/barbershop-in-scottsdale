@@ -620,14 +620,14 @@ writePage('/list-your-shop/', shell({
             <p class="lead">BarbershopInScottsdale.com connects thousands of high-intent local searchers with Scottsdale barbershops. <strong>Until a barbershop claims and activates their listing, all client booking requests automatically route to our flagship partner, Fabulous Cuts Scottsdale.</strong> Claim your shop below to connect directly with our Fabulous Cuts Partner Desk and activate Stripe lead routing.</p>
 
             <div class="card card-featured" style="margin-bottom:1rem;">
-              <span class="badge">Pay Only for Real Local Clients</span>
-              <h3 class="h3" style="margin-top:0.55rem;">Pay-Per-Lead Partner (Billed via Stripe)</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Pay only the configured Stripe per-lead rate whenever a verified local client requests your shop. Receive instant email alerts with 1-click Stripe unlock (or pre-fund lead credits for instant automatic delivery).</p>
+              <span class="badge">Market-Friendly Partner Pricing</span>
+              <h3 class="h3" style="margin-top:0.55rem;">5% of Service Price &mdash; OR Flat $1 Per Lead (Stripe)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Built to fit real barbershop margins: choose either <strong>5% of your shop&rsquo;s service price</strong> (scales automatically &mdash; e.g., $1.75 on a $35 cut or $2.25 on a $45 cut, $1 min) <strong>OR a simple flat $1 per lead</strong>, billed cleanly through Stripe only when a verified local client requests your shop.</p>
             </div>
             <div class="card" style="margin-bottom:1rem;">
               <span class="badge badge-sage">Unlimited Direct Routing</span>
               <h3 class="h3" style="margin-top:0.55rem;">Monthly Claimed Partner Plan (Billed via Stripe)</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">One flat monthly Stripe subscription unlocks unlimited direct client leads for your claimed shop, your Verified Partner badge, custom shop photography, and priority neighborhood placement.</p>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Prefer predictable flat billing? Lock in a monthly Stripe subscription for unlimited direct client leads, your Verified Partner badge, custom shop photography, and priority neighborhood placement.</p>
             </div>
             <div class="card" style="background:var(--surface-alt);">
               <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.35rem;">Direct Partner Desk</div>
@@ -640,13 +640,20 @@ writePage('/list-your-shop/', shell({
             <h2 class="h2" style="font-size:1.5rem;margin-bottom:0.4rem;">Claim Your Shop via Fabulous Cuts</h2>
             <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1.25rem;">Submitted directly into the Fabulous Cuts Lead &amp; Partner Distribution Hub. Once approved and active in Stripe, leads for your barbershop route straight to your inbox.</p>
             <form id="shop-listing-form" style="display:grid;gap:1rem;">
-              <div>
-                <label for="ls-type">Partner Billing Plan (Stripe) *</label>
-                <select id="ls-type">
-                  <option value="pay_per_lead">Claim Shop — Pay-Per-Lead (Set in Stripe)</option>
-                  <option value="monthly_subscription">Claim Shop — Monthly Partner Plan (Unlimited Direct Leads via Stripe)</option>
-                  <option value="featured_partner">Featured Neighborhood Partner + Monthly Direct Leads</option>
-                </select>
+              <div class="grid-2" style="gap:0.9rem;">
+                <div>
+                  <label for="ls-type">Partner Billing Plan (Stripe) *</label>
+                  <select id="ls-type">
+                    <option value="percentage_per_lead">5% of Service Price (Adjusts to Your Menu · $1 Min)</option>
+                    <option value="pay_per_lead">Flat $1 Per Lead (Billed via Stripe)</option>
+                    <option value="monthly_subscription">Monthly Partner Plan (Unlimited Direct Leads via Stripe)</option>
+                    <option value="featured_partner">Featured Neighborhood Partner + Monthly Direct Leads</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ls-avg-ticket">Your Avg Haircut Price ($ USD) *</label>
+                  <input id="ls-avg-ticket" type="number" min="15" max="250" step="1" value="45" placeholder="e.g., 40" />
+                </div>
               </div>
               <div class="grid-2" style="gap:0.9rem;">
                 <div><label for="ls-shop">Barbershop Name *</label><input id="ls-shop" required placeholder="e.g., Desert Crown Barbershop" /></div>
