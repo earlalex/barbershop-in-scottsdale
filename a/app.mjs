@@ -30,8 +30,10 @@ let flagshipConfig = {
   bookingUrl: `${FLAGSHIP_HUB_ORIGIN}/contact`,
   promoCode: 'SAVE5',
   leadFeePercent: 5,
+  minLeadFeeUsd: 2,
   payPerLeadPriceUsd: 1,
-  monthlyPlanPriceUsd: 49,
+  monthlyPlanPriceUsd: 20,
+  coldPingPriceUsd: 0.5,
 };
 
 function esc(s) {
@@ -143,8 +145,11 @@ async function syncClaimedPartnersFromHub() {
       };
     }
     if (data.pricing) {
+      flagshipConfig.leadFeePercent = data.pricing.leadFeePercent || flagshipConfig.leadFeePercent;
+      flagshipConfig.minLeadFeeUsd = data.pricing.minLeadFeeUsd || flagshipConfig.minLeadFeeUsd;
       flagshipConfig.payPerLeadPriceUsd = data.pricing.payPerLeadPriceUsd || flagshipConfig.payPerLeadPriceUsd;
       flagshipConfig.monthlyPlanPriceUsd = data.pricing.monthlyPlanPriceUsd || flagshipConfig.monthlyPlanPriceUsd;
+      flagshipConfig.coldPingPriceUsd = data.pricing.coldPingPriceUsd || flagshipConfig.coldPingPriceUsd;
     }
     renderDirectory();
   } catch {
@@ -230,13 +235,22 @@ async function enrichFromLiveApi() {
 }
 
 /* ============================================================================
-   SCOTTSDALE CONCIERGE LEAD MODAL
-   - Unclaimed shops: clearly states we cannot contact them directly, showcases
-     public info, strongly recommends Fabulous Cuts ($5 OFF — SAVE5), and routes
-     the customer lead straight to Fabulous Cuts' Foundation backend (/api/leads)!
-   - Claimed shops: submits directly through Fabulous Cuts' Lead Distribution Hub
-     to route straight to that paying claimed partner!
+   PER-SHOP 3-STEP WARM BOOKING FUNNEL + QUICK $0.50 COLD PING MODAL
+   - Every listed barbershop has its own dedicated 3-step booking qualification
+     funnel (Step 1: Service & Barber Style -> Step 2: Date & Time Window ->
+     Step 3: Contact + Explicit Booking Intent Confirmation) so claimed shops
+     ONLY pay warm-booking rates for genuinely qualified booking attempts.
+   - Separate lightweight "Just Looking / Quick Email Ping" tab sends cold_ping
+     leads (priced at $0.50 for claimed partners).
+   - Unclaimed shops clearly state we cannot contact them directly yet, promote
+     Fabulous Cuts ($5 OFF — SAVE5), and route leads straight to Fabulous Cuts!
    ============================================================================ */
+function getDefaultArizonaDate(daysAhead = 1) {
+  const d = new Date(Date.now() + daysAhead * 86400000);
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  return parts;
+}
+
 function openLeadConciergeModal(shopId) {
   const shop = allShops.find((s) => s.id === shopId);
   const modal = document.getElementById('lead-concierge-modal');
@@ -246,78 +260,184 @@ function openLeadConciergeModal(shopId) {
   const claimed = isShopClaimed(shop);
   const fcBookingHref = `${flagshipConfig.bookingUrl}?ref=barbershopinscottsdale&promo=${encodeURIComponent(flagshipConfig.promoCode)}&from_shop=${encodeURIComponent(shop.id)}`;
   const claimHref = `${BASE}/list-your-shop/?shop=${encodeURIComponent(shop.name)}&area=${encodeURIComponent(shop.areaName)}`;
+  const todayIso = getDefaultArizonaDate(0);
+  const tomorrowIso = getDefaultArizonaDate(1);
+
+  const funnelServices = [
+    { label: "Men's Haircut / Skin Fade", price: 45, mins: '35 min' },
+    { label: 'Haircut + Beard Sculpt & Razor Lineup', price: 65, mins: '50 min' },
+    { label: 'Traditional Hot Towel Straight-Razor Shave', price: 50, mins: '40 min' },
+    { label: 'Beard Trim & Clean Lineup', price: 30, mins: '20 min' },
+    { label: 'Kids / Family Haircut', price: 30, mins: '25 min' },
+    { label: 'Executive Cut + Shave + Facial Steam', price: 100, mins: '75 min' },
+  ];
+  const timeSlots = [
+    'Morning (9:00 AM – 11:00 AM)',
+    'Midday (11:00 AM – 2:00 PM)',
+    'Afternoon (2:00 PM – 5:00 PM)',
+    'Evening (5:00 PM – 7:00 PM)',
+  ];
+
+  let activeMode = 'warm'; // 'warm' | 'cold'
+  let warmStep = 1;
+  let selectedService = funnelServices[0];
+  let selectedBarber = 'First Available Master Barber';
+  let selectedDate = tomorrowIso;
+  let selectedSlot = timeSlots[1];
 
   bodyEl.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.85rem;">
       <div>
         <span class="badge ${claimed ? 'badge-sage' : ''}">${claimed ? '✓ Verified Claimed Partner' : 'Directory Listing · Unclaimed'}</span>
-        <h2 class="h2" style="margin:0.55rem 0 0.25rem;font-size:1.5rem;">${esc(shop.name)}</h2>
-        <div style="font-size:0.84rem;color:var(--muted);">${esc(shop.address)} &middot; ${esc(shop.hours)}</div>
+        <h2 class="h2" style="margin:0.45rem 0 0.2rem;font-size:1.45rem;">${esc(shop.name)}</h2>
+        <div style="font-size:0.82rem;color:var(--muted);">${esc(shop.address)} &middot; ${esc(shop.hours)}</div>
       </div>
       <button type="button" id="close-concierge-modal" style="background:transparent;border:none;color:var(--muted);font-size:2rem;line-height:1;cursor:pointer;">&times;</button>
+    </div>
+
+    <!-- Mode Switcher: Full 3-Step Warm Booking Funnel vs Lightweight Cold Email Ping -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1rem;background:var(--surface-alt);padding:0.32rem;border-radius:8px;border:1px solid var(--border);">
+      <button type="button" id="bis-tab-warm" style="padding:0.6rem 0.7rem;border-radius:6px;border:none;font-size:0.78rem;font-weight:800;cursor:pointer;background:var(--copper);color:#FFF;">
+        📅 Book an Appointment (3 Steps)
+      </button>
+      <button type="button" id="bis-tab-cold" style="padding:0.6rem 0.7rem;border-radius:6px;border:none;font-size:0.78rem;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);">
+        ✉️ Just Looking / Quick Email Ping
+      </button>
     </div>
 
     ${
       !claimed
         ? `
-      <div style="background:#FDF4EE;border:1px solid rgba(184,74,39,0.35);border-left:4px solid var(--copper);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1.15rem;">
-        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.3rem;">Direct Concierge Notice</div>
-        <p style="margin:0 0 0.6rem;font-size:0.88rem;color:var(--ink);">
-          <strong>${esc(shop.name)}</strong> is a great Scottsdale barbershop and their public info is shown above &mdash; however, they haven't connected direct booking to our Scottsdale Concierge Network yet, so <strong>we cannot contact them directly on your behalf</strong>.
+      <div style="background:#FDF4EE;border:1px solid rgba(184,74,39,0.35);border-left:4px solid var(--copper);border-radius:8px;padding:0.85rem 1rem;margin-bottom:1rem;">
+        <div style="font-size:0.71rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.25rem;">Scottsdale Direct Concierge Notice</div>
+        <p style="margin:0 0 0.45rem;font-size:0.83rem;color:var(--ink);">
+          <strong>${esc(shop.name)}</strong> is a great local barbershop, however they haven&rsquo;t connected live chair scheduling to our network yet, so <strong>we cannot contact them directly on your behalf</strong>.
         </p>
-        <p style="margin:0 0 0.85rem;font-size:0.88rem;color:var(--ink);">
-          <strong>We DO have a direct priority partnership with <span style="color:var(--copper);">Fabulous Cuts</span> (4.9★ &middot; 475+ Google Reviews &middot; Grayhawk Plaza, North Scottsdale)</strong> &mdash; master barbers, precision skin fades, hot-towel shaves, and instant online booking with <strong>$5 OFF (Code: ${esc(flagshipConfig.promoCode)})</strong>.
+        <p style="margin:0 0 0.7rem;font-size:0.83rem;color:var(--ink);">
+          Complete the quick booking steps below and our priority Scottsdale partner <strong><span style="color:var(--copper);">Fabulous Cuts</span> (4.9★ &middot; 475+ Google Reviews &middot; Grayhawk Plaza)</strong> will hold your chair with <strong>$5 OFF (Code: ${esc(flagshipConfig.promoCode)})</strong> &mdash; or book online immediately:
         </p>
-        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-          <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="font-size:0.8rem;padding:0.68rem 1.1rem;">Book Directly at Fabulous Cuts ($5 Off · ${esc(flagshipConfig.promoCode)}) &rarr;</a>
-          <a href="${esc(mapsUrl(shop))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.76rem;padding:0.62rem 0.9rem;">View ${esc(shop.name)} on Maps</a>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+          <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="font-size:0.74rem;padding:0.52rem 0.9rem;">Instant Chair at Fabulous Cuts ($5 Off · ${esc(flagshipConfig.promoCode)}) &rarr;</a>
+          <a href="${esc(mapsUrl(shop))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.72rem;padding:0.48rem 0.78rem;">View ${esc(shop.name)} on Maps</a>
         </div>
       </div>
-      <h3 class="h3" style="margin:0 0 0.35rem;font-size:1.05rem;">Or Have Fabulous Cuts Scottsdale Contact You Right Away</h3>
-      <p style="margin:0 0 1rem;font-size:0.84rem;color:var(--muted);">Leave your details below and the Fabulous Cuts concierge team will lock in your chair and apply your $5 welcome discount.</p>
     `
         : `
-      <div style="background:#ECFDF5;border:1px solid rgba(45,106,79,0.35);border-left:4px solid var(--sage);border-radius:8px;padding:0.9rem 1.1rem;margin-bottom:1.1rem;">
-        <strong style="color:var(--sage);">✓ Verified Claimed Partner:</strong> Submit your request below and it will be routed directly to <strong>${esc(shop.name)}</strong> via our Scottsdale Lead Distribution Hub.
+      <div style="background:#ECFDF5;border:1px solid rgba(45,106,79,0.35);border-left:4px solid var(--sage);border-radius:8px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.84rem;">
+        <strong style="color:var(--sage);">✓ Verified Claimed Partner:</strong> Walk through the 3 booking steps below to lock in a confirmed appointment request sent straight to <strong>${esc(shop.name)}</strong>.
       </div>
     `
     }
 
-    <form id="concierge-lead-form" style="display:grid;gap:0.85rem;">
-      <input type="text" id="cl-hp" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" />
-      <div class="grid-2" style="gap:0.8rem;">
-        <div><label for="cl-name">Your Name *</label><input id="cl-name" required placeholder="Full name" /></div>
-        <div><label for="cl-phone">Mobile Phone *</label><input id="cl-phone" type="tel" required placeholder="(480) 555-0199" /></div>
+    <!-- PANEL A: 3-STEP WARM BOOKING FUNNEL -->
+    <div id="bis-panel-warm">
+      <div id="bis-funnel-steps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.45rem;margin-bottom:1rem;font-size:0.72rem;font-weight:800;text-transform:uppercase;">
+        <div data-fstep="1" style="padding:0.45rem 0.55rem;border-radius:6px;text-align:center;background:var(--slate);color:#FFF;">1. Service</div>
+        <div data-fstep="2" style="padding:0.45rem 0.55rem;border-radius:6px;text-align:center;background:var(--surface-alt);color:var(--muted);">2. Date &amp; Time</div>
+        <div data-fstep="3" style="padding:0.45rem 0.55rem;border-radius:6px;text-align:center;background:var(--surface-alt);color:var(--muted);">3. Confirm</div>
       </div>
-      <div class="grid-2" style="gap:0.8rem;">
-        <div><label for="cl-email">Email Address</label><input id="cl-email" type="email" placeholder="you@domain.com" /></div>
-        <div>
-          <label for="cl-service">Desired Service *</label>
-          <select id="cl-service">
-            <option value="Men's Haircut / Skin Fade" data-price="45">Men's Haircut / Skin Fade (~$45)</option>
-            <option value="Haircut + Beard Sculpt & Razor Lineup" data-price="65">Haircut + Beard Sculpt &amp; Razor Lineup (~$65)</option>
-            <option value="Traditional Hot Towel Straight-Razor Shave" data-price="50">Traditional Hot Towel Straight-Razor Shave (~$50)</option>
-            <option value="Beard Trim & Lineup" data-price="30">Beard Trim &amp; Lineup (~$30)</option>
-            <option value="Kids / Family Haircut" data-price="30">Kids / Family Haircut (~$30)</option>
-            <option value="Full Executive Cut + Shave + Facial" data-price="100">Full Executive Cut + Shave + Facial (~$100)</option>
-          </select>
+
+      <form id="concierge-lead-form" style="display:grid;gap:0.85rem;">
+        <input type="text" id="cl-hp" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" />
+
+        <!-- STEP 1: SERVICE & BARBER PREFERENCE -->
+        <div id="bis-step-1" style="display:grid;gap:0.8rem;">
+          <div>
+            <label style="margin-bottom:0.45rem;">Step 1 &mdash; Choose Your Service for ${esc(shop.name)} *</label>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem;">
+              ${funnelServices
+                .map(
+                  (sv, i) => `
+                <button type="button" class="bis-svc-chip" data-svc-idx="${i}" style="text-align:left;padding:0.65rem 0.75rem;border-radius:7px;cursor:pointer;border:1.5px solid ${i === 0 ? 'var(--copper)' : 'var(--border)'};background:${i === 0 ? '#FDF4EE' : '#FFF'};color:var(--ink);">
+                  <div style="font-size:0.8rem;font-weight:800;line-height:1.25;">${esc(sv.label)}</div>
+                  <div style="font-size:0.74rem;color:var(--muted);margin-top:0.2rem;"><strong style="color:var(--copper);">~$${sv.price}</strong> &middot; ${esc(sv.mins)}</div>
+                </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div>
+            <label for="cl-barber">Barber Style Preference</label>
+            <select id="cl-barber">
+              <option value="First Available Master Barber">First Available Master Barber</option>
+              <option value="Skin Fade & Taper Specialist">Skin Fade &amp; Taper Specialist</option>
+              <option value="Beard Sculpt & Straight-Razor Specialist">Beard Sculpt &amp; Straight-Razor Specialist</option>
+              <option value="Scissor Cut & Executive Styling Specialist">Scissor Cut &amp; Executive Styling Specialist</option>
+            </select>
+          </div>
+          <button type="button" id="bis-next-2" class="btn btn-copper" style="width:100%;padding:0.82rem;">Next: Choose Target Date &amp; Time &rarr;</button>
         </div>
-      </div>
-      <div>
-        <label for="cl-time">Preferred Day / Time</label>
-        <input id="cl-time" placeholder="e.g., Today afternoon, Tomorrow morning, This Friday" />
-      </div>
-      <button type="submit" id="cl-submit-btn" class="btn btn-copper" style="width:100%;padding:0.85rem;">
-        ${claimed ? `Send Direct Request to ${esc(shop.name)} &rarr;` : `Send Priority Request to Fabulous Cuts Scottsdale ($5 Off) &rarr;`}
-      </button>
-      <div id="cl-status" style="font-size:0.86rem;font-weight:700;min-height:1.2rem;"></div>
-    </form>
+
+        <!-- STEP 2: TARGET DATE & TIME SLOT WINDOW -->
+        <div id="bis-step-2" style="display:none;gap:0.8rem;">
+          <div>
+            <label for="cl-date">Step 2 &mdash; Preferred Appointment Date *</label>
+            <input id="cl-date" type="date" min="${esc(todayIso)}" value="${esc(tomorrowIso)}" required />
+          </div>
+          <div>
+            <label style="margin-bottom:0.4rem;">Preferred Chair Time Window (AZ MST) *</label>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem;">
+              ${timeSlots
+                .map(
+                  (sl, i) => `
+                <button type="button" class="bis-slot-chip" data-slot="${esc(sl)}" style="padding:0.62rem 0.7rem;border-radius:7px;cursor:pointer;font-size:0.78rem;font-weight:700;border:1.5px solid ${i === 1 ? 'var(--copper)' : 'var(--border)'};background:${i === 1 ? '#FDF4EE' : '#FFF'};color:var(--ink);">${esc(sl)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div>
+            <label for="cl-notes">Haircut / Beard Notes (Optional)</label>
+            <input id="cl-notes" placeholder="e.g., Mid skin fade, #1.5 sides, trim 1/2 inch off top" />
+          </div>
+          <div style="display:flex;gap:0.6rem;">
+            <button type="button" id="bis-back-1" class="btn btn-outline" style="padding:0.78rem 1rem;">&larr; Back</button>
+            <button type="button" id="bis-next-3" class="btn btn-copper" style="flex:1;padding:0.78rem;">Next: Confirm Your Booking &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: CONTACT & EXPLICIT BOOKING CONFIRMATION -->
+        <div id="bis-step-3" style="display:none;gap:0.8rem;">
+          <div id="bis-warm-summary" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;padding:0.75rem 0.9rem;font-size:0.82rem;color:var(--ink);"></div>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div><label for="cl-name">Your Full Name *</label><input id="cl-name" required placeholder="Full name" /></div>
+            <div><label for="cl-phone">Mobile Phone (For Confirmation) *</label><input id="cl-phone" type="tel" required placeholder="(480) 555-0199" /></div>
+          </div>
+          <div><label for="cl-email">Email Address</label><input id="cl-email" type="email" placeholder="you@domain.com" /></div>
+          <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.82rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;background:#F8FAFC;border:1px solid var(--border);padding:0.65rem 0.8rem;border-radius:6px;">
+            <input id="cl-confirm-intent" type="checkbox" checked required style="width:auto;margin-top:0.2rem;" />
+            <span>Yes &mdash; I am actively ready to book this appointment${claimed ? ` at <strong>${esc(shop.name)}</strong>` : ' (or lock in a chair with priority partner Fabulous Cuts)'} if this time window is available.</span>
+          </label>
+          <div style="display:flex;gap:0.6rem;">
+            <button type="button" id="bis-back-2" class="btn btn-outline" style="padding:0.78rem 1rem;">&larr; Back</button>
+            <button type="submit" id="cl-submit-btn" class="btn btn-copper" style="flex:1;padding:0.82rem;">
+              ${claimed ? `Confirm Booking Request to ${esc(shop.name)} &rarr;` : `Send Booking Request via Fabulous Cuts ($5 Off) &rarr;`}
+            </button>
+          </div>
+          <div id="cl-status" style="font-size:0.85rem;font-weight:700;min-height:1.15rem;"></div>
+        </div>
+      </form>
+    </div>
+
+    <!-- PANEL B: QUICK EMAIL PING ONLY ($0.50 COLD PING TIER FOR CLAIMED PARTNERS) -->
+    <div id="bis-panel-cold" style="display:none;">
+      <form id="concierge-cold-form" style="display:grid;gap:0.8rem;">
+        <p style="margin:0;font-size:0.84rem;color:var(--muted);">
+          Not ready to pick a date and time yet? Drop your email below to send a quick interest ping about <strong>${esc(shop.name)}</strong>.
+        </p>
+        <div><label for="cl-cold-email">Your Email Address *</label><input id="cl-cold-email" type="email" required placeholder="you@domain.com" /></div>
+        <div><label for="cl-cold-note">What are you looking for? (Optional)</label><input id="cl-cold-note" placeholder="e.g., Asking about pricing, walk-in hours, or beard trims" /></div>
+        <button type="submit" id="cl-cold-btn" class="btn btn-slate" style="width:100%;padding:0.82rem;">
+          ${claimed ? `Send Quick Email Ping to ${esc(shop.name)} &rarr;` : `Send Quick Inquiry to Scottsdale Concierge &rarr;`}
+        </button>
+        <div id="cl-cold-status" style="font-size:0.85rem;font-weight:700;min-height:1.15rem;"></div>
+      </form>
+    </div>
 
     ${
       !claimed
-        ? `<div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);font-size:0.78rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        ? `<div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid var(--border);font-size:0.77rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
             <span>Own <strong>${esc(shop.name)}</strong>?</span>
-            <a href="${esc(claimHref)}" style="color:var(--copper);font-weight:800;">Claim this shop via Fabulous Cuts to receive leads directly &rarr;</a>
+            <a href="${esc(claimHref)}" style="color:var(--copper);font-weight:800;">Claim this shop via Fabulous Cuts to receive warm booking leads directly &rarr;</a>
           </div>`
         : ''
     }
@@ -326,6 +446,76 @@ function openLeadConciergeModal(shopId) {
   modal.classList.add('open');
   document.getElementById('close-concierge-modal')?.addEventListener('click', () => modal.classList.remove('open'));
 
+  const setMode = (mode) => {
+    activeMode = mode;
+    const wPanel = document.getElementById('bis-panel-warm');
+    const cPanel = document.getElementById('bis-panel-cold');
+    const wTab = document.getElementById('bis-tab-warm');
+    const cTab = document.getElementById('bis-tab-cold');
+    if (wPanel) wPanel.style.display = mode === 'warm' ? '' : 'none';
+    if (cPanel) cPanel.style.display = mode === 'cold' ? '' : 'none';
+    if (wTab) {
+      wTab.style.background = mode === 'warm' ? 'var(--copper)' : 'transparent';
+      wTab.style.color = mode === 'warm' ? '#FFF' : 'var(--ink)';
+    }
+    if (cTab) {
+      cTab.style.background = mode === 'cold' ? 'var(--slate)' : 'transparent';
+      cTab.style.color = mode === 'cold' ? '#FFF' : 'var(--ink)';
+    }
+  };
+  document.getElementById('bis-tab-warm')?.addEventListener('click', () => setMode('warm'));
+  document.getElementById('bis-tab-cold')?.addEventListener('click', () => setMode('cold'));
+
+  const setStep = (step) => {
+    warmStep = step;
+    [1, 2, 3].forEach((n) => {
+      const pane = document.getElementById(`bis-step-${n}`);
+      if (pane) pane.style.display = n === step ? 'grid' : 'none';
+      const pill = bodyEl.querySelector(`[data-fstep="${n}"]`);
+      if (pill) {
+        pill.style.background = n === step ? 'var(--copper)' : n < step ? 'var(--sage)' : 'var(--surface-alt)';
+        pill.style.color = n <= step ? '#FFF' : 'var(--muted)';
+      }
+    });
+    if (step === 3) {
+      selectedDate = document.getElementById('cl-date')?.value || tomorrowIso;
+      selectedBarber = document.getElementById('cl-barber')?.value || selectedBarber;
+      const sumEl = document.getElementById('bis-warm-summary');
+      if (sumEl) {
+        sumEl.innerHTML = `<strong>Booking Request Summary:</strong> ${esc(selectedService.label)} (~$${selectedService.price}) &middot; <strong>${esc(selectedDate)}</strong> (${esc(selectedSlot)}) &middot; ${esc(selectedBarber)}`;
+      }
+    }
+  };
+
+  bodyEl.querySelectorAll('.bis-svc-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.svcIdx || 0);
+      selectedService = funnelServices[idx] || funnelServices[0];
+      bodyEl.querySelectorAll('.bis-svc-chip').forEach((b) => {
+        const on = Number(b.dataset.svcIdx) === idx;
+        b.style.borderColor = on ? 'var(--copper)' : 'var(--border)';
+        b.style.background = on ? '#FDF4EE' : '#FFF';
+      });
+    });
+  });
+
+  bodyEl.querySelectorAll('.bis-slot-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedSlot = btn.dataset.slot || timeSlots[1];
+      bodyEl.querySelectorAll('.bis-slot-chip').forEach((b) => {
+        const on = b.dataset.slot === selectedSlot;
+        b.style.borderColor = on ? 'var(--copper)' : 'var(--border)';
+        b.style.background = on ? '#FDF4EE' : '#FFF';
+      });
+    });
+  });
+
+  document.getElementById('bis-next-2')?.addEventListener('click', () => setStep(2));
+  document.getElementById('bis-back-1')?.addEventListener('click', () => setStep(1));
+  document.getElementById('bis-next-3')?.addEventListener('click', () => setStep(3));
+  document.getElementById('bis-back-2')?.addEventListener('click', () => setStep(2));
+
+  // Warm 3-Step Booking Funnel Submit
   const form = document.getElementById('concierge-lead-form');
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -334,34 +524,40 @@ function openLeadConciergeModal(shopId) {
     const name = document.getElementById('cl-name')?.value.trim() || '';
     const phone = document.getElementById('cl-phone')?.value.trim() || '';
     const email = document.getElementById('cl-email')?.value.trim() || '';
-    const serviceEl = document.getElementById('cl-service');
-    const service = serviceEl?.value || 'Haircut';
-    const servicePriceUsd = Number(serviceEl?.selectedOptions?.[0]?.dataset?.price || 45);
-    const preferredTime = document.getElementById('cl-time')?.value.trim() || 'Flexible';
+    const notes = document.getElementById('cl-notes')?.value.trim() || '';
+    const confirmed = Boolean(document.getElementById('cl-confirm-intent')?.checked);
     const hp = document.getElementById('cl-hp')?.value || '';
+    selectedDate = document.getElementById('cl-date')?.value || tomorrowIso;
+    selectedBarber = document.getElementById('cl-barber')?.value || selectedBarber;
 
-    if (!name || (!phone && !email)) {
+    if (!name || !phone || !confirmed) {
       if (status) {
-        status.textContent = 'Please enter your name and phone number or email.';
+        status.textContent = 'Please enter your full name, mobile phone, and confirm your booking request.';
         status.style.color = '#B84A27';
       }
       return;
     }
 
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending to Scottsdale Concierge...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Confirming With Scottsdale Concierge...'; }
     try {
       const res = await fetch(`${FLAGSHIP_HUB_ORIGIN}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'directory_lead',
+          leadTemperature: 'warm_booking',
           website_hp: hp,
           name,
           phone,
           email,
-          service,
-          servicePriceUsd,
-          preferredTime,
+          service: selectedService.label,
+          servicePriceUsd: selectedService.price,
+          preferredDate: selectedDate,
+          preferredSlot: selectedSlot,
+          preferredTime: `${selectedDate} · ${selectedSlot}`,
+          barberPreference: selectedBarber,
+          bookingIntentConfirmed: true,
+          notes,
           requestedShopSlug: shop.id,
           requestedShopName: shop.name,
           requestedArea: shop.areaName,
@@ -374,8 +570,8 @@ function openLeadConciergeModal(shopId) {
         if (status) {
           status.style.color = '#2D6A4F';
           status.innerHTML = data.claimed
-            ? `✓ Sent directly to <strong>${esc(data.routedTo || shop.name)}</strong>! They will reach out shortly.`
-            : `✓ Request received by <strong>Fabulous Cuts Scottsdale</strong>! Want an instant chair right now? <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--copper);text-decoration:underline;">Book online with code ${esc(flagshipConfig.promoCode)} &rarr;</a>`;
+            ? `✓ Warm booking request sent directly to <strong>${esc(data.routedTo || shop.name)}</strong> for ${esc(selectedDate)} (${esc(selectedSlot)})!`
+            : `✓ Warm booking request received by <strong>Fabulous Cuts Scottsdale</strong>! Want an instant chair right now? <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--copper);text-decoration:underline;">Book online with code ${esc(flagshipConfig.promoCode)} &rarr;</a>`;
         }
         form.reset();
       } else {
@@ -390,7 +586,62 @@ function openLeadConciergeModal(shopId) {
     } finally {
       if (btn) {
         btn.disabled = false;
-        btn.textContent = claimed ? `Send Direct Request to ${shop.name} →` : 'Send Priority Request to Fabulous Cuts Scottsdale ($5 Off) →';
+        btn.textContent = claimed ? `Confirm Booking Request to ${shop.name} →` : 'Send Booking Request via Fabulous Cuts ($5 Off) →';
+      }
+    }
+  });
+
+  // Lightweight Cold Ping Submit ($0.50 tier for claimed partners)
+  const coldForm = document.getElementById('concierge-cold-form');
+  coldForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('cl-cold-btn');
+    const status = document.getElementById('cl-cold-status');
+    const email = document.getElementById('cl-cold-email')?.value.trim() || '';
+    const note = document.getElementById('cl-cold-note')?.value.trim() || '';
+    if (!email || !email.includes('@')) {
+      if (status) { status.textContent = 'Please enter a valid email address.'; status.style.color = '#B84A27'; }
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending Quick Ping...'; }
+    try {
+      const res = await fetch(`${FLAGSHIP_HUB_ORIGIN}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'directory_lead',
+          leadTemperature: 'cold_ping',
+          email,
+          notes: note || `Visitor expressed general interest in ${shop.name}.`,
+          requestedShopSlug: shop.id,
+          requestedShopName: shop.name,
+          requestedArea: shop.areaName,
+          sourceSite: window.location.origin,
+          sourcePage: window.location.pathname,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok) {
+        if (status) {
+          status.style.color = '#2D6A4F';
+          status.innerHTML = data.claimed
+            ? `✓ Quick ping delivered to <strong>${esc(data.routedTo || shop.name)}</strong>!`
+            : `✓ Inquiry logged with <strong>Fabulous Cuts Scottsdale</strong>! Ready to book today? <a href="${esc(fcBookingHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--copper);text-decoration:underline;">Use code ${esc(flagshipConfig.promoCode)} for $5 OFF &rarr;</a>`;
+        }
+        coldForm.reset();
+      } else {
+        throw new Error(data?.error || 'Could not reach hub');
+      }
+    } catch {
+      if (status) {
+        status.style.color = '#2D6A4F';
+        status.innerHTML = `Opening <strong>Fabulous Cuts Scottsdale</strong> booking desk — use code <strong>${esc(flagshipConfig.promoCode)}</strong> for $5 OFF!`;
+      }
+      window.open(fcBookingHref, '_blank', 'noopener');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = claimed ? `Send Quick Email Ping to ${shop.name} →` : 'Send Quick Inquiry to Scottsdale Concierge →';
       }
     }
   });
@@ -859,7 +1110,7 @@ function initListingForm() {
         ].join('\n')
       );
       if (status) {
-        status.textContent = '✓ Validated via ProtectJS! Connecting your claim request directly to Fabulous Cuts (contact@thefabulousexperience.com)...';
+        status.textContent = '✓ Claim details verified! Connecting your claim request directly to Fabulous Cuts (contact@thefabulousexperience.com)...';
         status.style.color = '#2D6A4F';
       }
       window.location.href = `mailto:contact@thefabulousexperience.com?subject=${subject}&body=${body}`;

@@ -620,14 +620,19 @@ writePage('/list-your-shop/', shell({
             <p class="lead">BarbershopInScottsdale.com connects thousands of high-intent local searchers with Scottsdale barbershops. <strong>Until a barbershop claims and activates their listing, all client booking requests automatically route to our flagship partner, Fabulous Cuts Scottsdale.</strong> Claim your shop below to connect directly with our Fabulous Cuts Partner Desk and activate Stripe lead routing.</p>
 
             <div class="card card-featured" style="margin-bottom:1rem;">
-              <span class="badge">Market-Friendly Partner Pricing</span>
-              <h3 class="h3" style="margin-top:0.55rem;">5% of Service Price &mdash; OR Flat $1 Per Lead (Stripe)</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Built to fit real barbershop margins: choose either <strong>5% of your shop&rsquo;s service price</strong> (scales automatically &mdash; e.g., $1.75 on a $35 cut or $2.25 on a $45 cut, $1 min) <strong>OR a simple flat $1 per lead</strong>, billed cleanly through Stripe only when a verified local client requests your shop.</p>
+              <span class="badge">Warm Booking Funnel &middot; $0/Month</span>
+              <h3 class="h3" style="margin-top:0.55rem;">5% of Service Price ($2.00 Min Per Warm Lead)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Every listed shop gets a dedicated <strong>3-step appointment booking funnel</strong> (service, date &amp; time window, phone, and booking confirmation). With no monthly fee, pay just <strong>5% of the requested service price</strong> (<strong>$2.00 min</strong>; e.g., $2.00 on a $35 cut, $2.25 on a $45 fade, $4.00 on an $80 cut) via Stripe only for confirmed warm booking leads.</p>
             </div>
             <div class="card" style="margin-bottom:1rem;">
-              <span class="badge badge-sage">Unlimited Direct Routing</span>
-              <h3 class="h3" style="margin-top:0.55rem;">Monthly Claimed Partner Plan (Billed via Stripe)</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Prefer predictable flat billing? Lock in a monthly Stripe subscription for unlimited direct client leads, your Verified Partner badge, custom shop photography, and priority neighborhood placement.</p>
+              <span class="badge badge-sage">Best Value for Active Shops</span>
+              <h3 class="h3" style="margin-top:0.55rem;">$20/Month Pro Partner Plan &rarr; Flat $1.00 Warm Leads</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">Lock in a <strong>$20/month</strong> Stripe membership and every qualified warm booking lead drops to a flat <strong>$1.00 per lead</strong> regardless of haircut price &mdash; plus your Verified Partner badge and priority neighborhood placement.</p>
+            </div>
+            <div class="card" style="margin-bottom:1rem;border-left:4px solid var(--slate);">
+              <span class="badge badge-slate">Fair Pricing Guarantee</span>
+              <h3 class="h3" style="margin-top:0.55rem;">Cold Email Pings &rarr; Just $0.50 Flat</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">If a visitor is just browsing and drops an email inquiry without picking a date, time window, and phone confirmation, our system automatically classifies it as a <strong>Cold Shop Ping</strong> at just <strong>50&cent; ($0.50)</strong> &mdash; so you never overpay for casual traffic.</p>
             </div>
             <div class="card" style="background:var(--surface-alt);">
               <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--copper);margin-bottom:0.35rem;">Direct Partner Desk</div>
@@ -644,10 +649,9 @@ writePage('/list-your-shop/', shell({
                 <div>
                   <label for="ls-type">Partner Billing Plan (Stripe) *</label>
                   <select id="ls-type">
-                    <option value="percentage_per_lead">5% of Service Price (Adjusts to Your Menu · $1 Min)</option>
-                    <option value="pay_per_lead">Flat $1 Per Lead (Billed via Stripe)</option>
-                    <option value="monthly_subscription">Monthly Partner Plan (Unlimited Direct Leads via Stripe)</option>
-                    <option value="featured_partner">Featured Neighborhood Partner + Monthly Direct Leads</option>
+                    <option value="percentage_per_lead">Standard ($0/mo): 5% Warm Booking Leads ($2 Min) + $0.50 Cold Pings</option>
+                    <option value="monthly_plus_dollar_lead">Pro Partner ($20/mo): Flat $1.00 Warm Leads + $0.50 Cold Pings</option>
+                    <option value="featured_partner">Featured Neighborhood Partner Inquiry</option>
                   </select>
                 </div>
                 <div>
@@ -797,7 +801,7 @@ writePage('/become-a-barber-arizona/', shell({
     <section class="sec sec-alt">
       <div class="wrap-narrow">
         <div class="card" style="padding:1.75rem;">
-          <span class="badge">Interactive ProtectJS Estimator</span>
+          <span class="badge">Interactive Timeline Estimator</span>
           <h2 class="h2" style="font-size:1.55rem;margin-top:0.55rem;">Arizona Barber Timeline &amp; Cost Calculator</h2>
           <p style="font-size:0.9rem;color:var(--muted);margin:0 0 1.25rem;">Slide your weekly school schedule and estimated tuition/kit cost to see how fast you can hit 1,200 hours and sit for Arizona state boards.</p>
           <div class="grid-2" style="margin-bottom:1.25rem;">
@@ -889,7 +893,7 @@ writePage('/open-a-barbershop-arizona/', shell({
     <section class="sec sec-alt">
       <div class="wrap-narrow">
         <div class="card" style="padding:1.75rem;">
-          <span class="badge">Interactive ProtectJS Calculator</span>
+          <span class="badge">Interactive Income Calculator</span>
           <h2 class="h2" style="font-size:1.55rem;margin-top:0.55rem;">Booth Rental vs. Commission Chair Income Calculator</h2>
           <p style="font-size:0.9rem;color:var(--muted);margin:0 0 1.25rem;">Model your exact weekly take-home in Scottsdale based on client volume, ticket price, average tip %, booth rent, and commission split.</p>
           <div class="grid-3" style="gap:0.9rem;margin-bottom:1.15rem;">
@@ -959,7 +963,7 @@ writePage('/haircut-styles-and-fade-guide/', shell({
     <section class="sec sec-alt">
       <div class="wrap-narrow">
         <div class="card" style="padding:1.75rem;">
-          <span class="badge">Interactive ProtectJS Guard Explorer</span>
+          <span class="badge">Interactive Guard Explorer</span>
           <h2 class="h2" style="font-size:1.5rem;margin-top:0.55rem;">Click a Clipper Guard Number</h2>
           <div class="pill-bar" style="margin:1rem 0 1.25rem;">
             ${['000', '0.5', '1', '2', '3', '4', '6', '8'].map((g) => `<button type="button" class="pill" data-guard-btn="${g}">#${g}</button>`).join('\n            ')}
