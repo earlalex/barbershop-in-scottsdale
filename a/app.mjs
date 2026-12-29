@@ -33,7 +33,7 @@ let flagshipConfig = {
   minLeadFeeUsd: 2,
   payPerLeadPriceUsd: 1,
   monthlyPlanPriceUsd: 20,
-  coldPingPriceUsd: 0.5,
+  coldPingPriceUsd: 0,
 };
 
 function esc(s) {
@@ -149,7 +149,7 @@ async function syncClaimedPartnersFromHub() {
       flagshipConfig.minLeadFeeUsd = data.pricing.minLeadFeeUsd || flagshipConfig.minLeadFeeUsd;
       flagshipConfig.payPerLeadPriceUsd = data.pricing.payPerLeadPriceUsd || flagshipConfig.payPerLeadPriceUsd;
       flagshipConfig.monthlyPlanPriceUsd = data.pricing.monthlyPlanPriceUsd || flagshipConfig.monthlyPlanPriceUsd;
-      flagshipConfig.coldPingPriceUsd = data.pricing.coldPingPriceUsd || flagshipConfig.coldPingPriceUsd;
+      flagshipConfig.coldPingPriceUsd = data.pricing.coldPingPriceUsd ?? flagshipConfig.coldPingPriceUsd;
     }
     renderDirectory();
   } catch {
